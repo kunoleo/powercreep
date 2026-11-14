@@ -3506,7 +3506,7 @@ function renderFeedSide(){
   const ints=Object.entries(fs.interest).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,5), max=ints.length?ints[0][1]:1;
   const counts={}; posts.filter(p=>!p.kind&&Date.now()-p.t<7*864e5).forEach(p=>tagsOf(p).forEach(t=>{ counts[t]=(counts[t]||0)+1;}));
   const trend=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,8);
-  $("#feed-side").innerHTML=goalSideHtml()+chalSideHtml()+questSideHtml()+`
+  $("#feed-side").innerHTML=questSideHtml()+goalSideHtml()+chalSideHtml()+`
     <div class="side-card"><h3>Who to follow</h3>
       ${sugg.length?sugg.map(k=>`<div class="who"><button style="border:0;background:none;padding:0" data-user="${esc(k)}" aria-label="${esc(U(k).name)}">${avHtml(k)}</button><div class="t"><button data-user="${esc(k)}">${esc(U(k).name)}</button><span>${esc(U(k).handle)}</span></div><button class="btn sm" data-follow="${esc(k)}">Follow</button></div>`).join(""):`<p class="side-note" style="margin:0">You're following everyone so far. Invite some friends!</p>`}
     </div>

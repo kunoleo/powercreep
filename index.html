@@ -3147,7 +3147,7 @@ function openForm(type,ex){
           <select id="f-ai"><option value="">No AI used</option><option value="assisted">AI-assisted: I made it, AI helped somewhere</option><option value="generated">AI-made: mostly or fully generated</option></select></div>
         <div class="field" id="f-ainote-wrap" hidden><label for="f-ainote">What was made with AI?</label><textarea id="f-ainote" placeholder="e.g. Music is mine, cover art made with AI"></textarea></div>
         ${ex?`<div class="field"><label for="f-update">What's new? <i>(optional)</i></label><textarea id="f-update" placeholder="e.g. Version 1.2 is out: new chapter, better controls"></textarea></div>
-        <label class="opt" style="align-items:center"><input type="checkbox" id="f-share" checked><div><b>Share this update in the feed</b><span>Your followers see it in their Following feed</span></div></label>`:""}
+        <label class="opt" style="align-items:center"><input type="checkbox" id="f-share"><div><b>Share this update in the feed</b><span>Your followers see it in their Following feed</span></div></label>`:""}
       </div>
       <div class="preview"><div class="mono" style="color:var(--muted)">Preview</div><div id="am-preview"></div><div class="source" id="am-source"></div></div>
       <div class="modal-actions" style="grid-column:1/-1;margin-top:0">

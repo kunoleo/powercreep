@@ -2081,7 +2081,7 @@ a.q-box:hover{border-color:var(--accent)}
       <h2 id="h-images">Adding pictures</h2>
       <p>Press <b>Upload image</b> wherever you can add a picture (posts, avatar, header and art), and pick a file from your device. In the post box you can also just paste a picture or drag it in.</p>
       <p>Power Creep doesn't store pictures itself: your upload goes straight to <b>ImgBB</b>, a free image host, and only the link is saved here.</p>
-      <p><b>"Uploads are offline"?</b> That means ImgBB isn't working at the moment. It's their service, so we have to wait for them to fix it. Meanwhile you can upload your picture to <a href="https://postimages.org" target="_blank" rel="noopener">postimages.org</a> and paste the link (see below).</p>
+      <p><b>"Uploads are offline"?</b> Pictures you upload go to ImgBB, a free picture host. When ImgBB isn't working, they go to our backup host, freeimage.host, instead. "Uploads are offline" means both aren't working at the moment. They're not our services, so we have to wait for them to fix it. Meanwhile you can upload your picture to <a href="https://postimages.org" target="_blank" rel="noopener">postimages.org</a> and paste the link (see below).</p>
       <h3 style="font-size:16px;margin:14px 0 6px">Prefer pasting a link?</h3>
       <ol class="help-steps">
         <li>Upload your picture to an image site, like <a href="https://imgbb.com" target="_blank" rel="noopener">imgbb.com</a> or <a href="https://postimages.org" target="_blank" rel="noopener">postimages.org</a>.</li>
@@ -2272,6 +2272,9 @@ const SUPABASE_KEY = "sb_publishable_S05d3GeMsdGiHQAMdcc48g_6oImtkIl";
 // GIFs in comments and guestbooks come from KLIPY. Paste your free KLIPY API key here (klipy.com/developers). Empty = no GIF button.
 // Image uploads go straight from the browser to ImgBB; we only store the link. Paste your free ImgBB API key here. Empty = no upload buttons.
 const IMGBB_KEY = "51b51a62c34eeaf48f5b1f91ca7121af";
+// Backup picture host, used when ImgBB isn't working. This is the public key from freeimage.host/page/api
+// (or a key from your own freeimage.host account, under Settings → API). Leave it empty to turn the backup off.
+const FREEIMAGE_KEY = "6d207e02198a847aa98d0a2a901485a5";
 const KLIPY_KEY = "jYtrT3pFf4XGmDQvEENa3fHjsad9VY05ygesbN0NXxIE17WeOZvtWYmdNi7knWja";
 /* ================================================== */
 const CONFIGURED = /^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(SUPABASE_URL) && SUPABASE_KEY.length > 20 && !SUPABASE_KEY.startsWith("__");
@@ -2383,7 +2386,7 @@ const IMG_SITES=[
   ["Postimages",["i.postimg.cc"]],["Reddit",["i.redd.it","preview.redd.it"]],["X / Twitter",["pbs.twimg.com"]],
   ["Bluesky",["cdn.bsky.app"]],["Tumblr",["media.tumblr.com"]],["DeviantArt",["wixmp.com"]],
   ["ArtStation",["cdna.artstation.com","cdnb.artstation.com"]],["Newgrounds",["art.ngfiles.com"]],
-  ["Steam",["steamstatic.com","steamusercontent.com"]],["Giphy",["giphy.com"]]
+  ["Steam",["steamstatic.com","steamusercontent.com"]],["Giphy",["giphy.com"]],["Freeimage.host",["iili.io"]]
 ];
 const IMG_HOSTS=[...IMG_SITES.flatMap(x=>x[1]),"i.ytimg.com","i.scdn.co","sndcdn.com","gravatar.com"];
 const IMG_SITE_NAMES=IMG_SITES.map(x=>x[0]).join(", ");
@@ -5968,9 +5971,37 @@ async function reencode(file,max,force){
   catch(_){ return file; }
 }
 const toB64=f=>new Promise((ok,no)=>{ const fr=new FileReader(); fr.onload=()=>ok(String(fr.result).split(",")[1]||""); fr.onerror=()=>no(fr.error); fr.readAsDataURL(f); });
+// Uploads go to ImgBB first. If ImgBB is down, they go to freeimage.host instead (and straight there for the next 15 minutes).
+let IMGBB_DOWN_AT=0;
 async function uploadImage(file){
   if(!/^image\/(png|jpe?g|gif|webp|bmp)$/i.test(file.type||"")) throw new Error("Pick a PNG, JPG, GIF or WebP image.");
   if(file.size>16*1024*1024) throw new Error("That image is bigger than 16 MB.");
+  if(FREEIMAGE_KEY&&Date.now()-IMGBB_DOWN_AT<15*60e3){ const u=await uploadBackup(file).catch(()=>null); if(u){ setUploadsDown(false); return u; } }
+  try{ const u=await uploadImgbb(file); IMGBB_DOWN_AT=0; setUploadsDown(false); return u; }
+  catch(err){
+    if(!err.down) throw err;                      // ImgBB said no to this picture: the backup wouldn't help
+    IMGBB_DOWN_AT=Date.now();
+    if(FREEIMAGE_KEY){ const u=await uploadBackup(file).catch(()=>null); if(u){ setUploadsDown(false); return u; } }
+    setUploadsDown(true);
+    throw new Error("Picture uploads are offline right now: ImgBB and our backup picture host both aren't working. You can still upload your picture to a site like postimages.org and paste its link here instead.");
+  }
+}
+async function uploadBackup(file){
+  const first=await reencode(file,2400,false);
+  const tries=[
+    async()=>{ const fd=new FormData(); fd.append("source",first,first.name||"image"); return fd; },
+    async()=>{ const fd=new FormData(); fd.append("source",await toB64(first)); return fd; }];
+  for(const mk of tries){
+    try{ const fd=await mk(); fd.append("key",FREEIMAGE_KEY); fd.append("action","upload"); fd.append("format","json");
+      const r=await fetch("https://freeimage.host/api/1/upload",{method:"POST",body:fd}); let d=null; try{ d=await r.json(); }catch(_){}
+      const u=d&&d.image&&(d.image.url||(d.image.image&&d.image.image.url))||""; const pl=parseLink(u); if(r.ok&&pl&&pl.kind==="image") return pl.img;
+      if(r.status>=400&&r.status<500&&r.status!==408&&r.status!==429) return null; }
+    catch(_){}
+    await new Promise(ok=>setTimeout(ok,600));
+  }
+  return null;
+}
+async function uploadImgbb(file){
   const url="https://api.imgbb.com/1/upload?key="+encodeURIComponent(IMGBB_KEY);
   const first=await reencode(file,2400,false);
   // Different ways to send the same picture. If ImgBB has a problem with one, the next one is tried.
@@ -5984,12 +6015,12 @@ async function uploadImage(file){
     catch(_){ await new Promise(ok=>setTimeout(ok,700)); continue; }
     reached=true;
     let d=null; try{ d=await r.json(); }catch(_){}
-    if(r.ok&&d&&d.success){ const u=(d.data&&(d.data.url||(d.data.image&&d.data.image.url)))||""; const pl=parseLink(u); if(pl&&pl.kind==="image"){ setUploadsDown(false); return pl.img; } }
+    if(r.ok&&d&&d.success){ const u=(d.data&&(d.data.url||(d.data.image&&d.data.image.url)))||""; const pl=parseLink(u); if(pl&&pl.kind==="image") return pl.img; }
     lastStatus=r.status; lastMsg=d&&d.error&&d.error.message||"";
     if(r.status>=400&&r.status<500&&r.status!==408&&r.status!==429) break;   // ImgBB said no to the picture itself: trying again won't help
     await new Promise(ok=>setTimeout(ok,700));
   }
-  if(!reached||lastStatus>=500){ setUploadsDown(true); throw new Error("Picture uploads are offline right now, because ImgBB (the free picture host Power Creep uses) isn't working. You can still upload your picture to a site like postimages.org and paste its link here instead."); }
+  if(!reached||lastStatus>=500||lastStatus===429){ const e=new Error("ImgBB is down"); e.down=true; throw e; }
   throw new Error("ImgBB didn't accept that image"+(lastMsg?": "+lastMsg:lastStatus?` (error ${lastStatus})`:"")+". Try a different picture, or paste an image link instead.");
 }
 function putUploaded(id,url){
@@ -6010,7 +6041,7 @@ const upSvg=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5
 const UP_DOWN_KEY="pc-imgbb-down";
 function uploadsDown(){ try{ return Date.now()-(+localStorage.getItem(UP_DOWN_KEY)||0)<15*60e3; }catch(_){ return !!uploadsDown.mem&&Date.now()-uploadsDown.mem<15*60e3; } }
 function setUploadsDown(on){ uploadsDown.mem=on?Date.now():0; try{ on?localStorage.setItem(UP_DOWN_KEY,String(Date.now())):localStorage.removeItem(UP_DOWN_KEY); }catch(_){} refreshUpRows(); }
-const upOffNote=`<span class="up-off" role="status">⚠ Uploads are offline right now: ImgBB, the picture host, isn't working. Paste a picture link instead.</span>`;
+const upOffNote=`<span class="up-off" role="status">⚠ Uploads are offline right now: our picture hosts aren't working. Paste a picture link instead.</span>`;
 function refreshUpRows(){ const down=uploadsDown(); document.querySelectorAll(".up-row").forEach(r=>{ const n=r.querySelector(".up-off"); if(down&&!n) r.insertAdjacentHTML("beforeend",upOffNote); else if(!down&&n) n.remove(); }); }
 function addUploadButtons(){
   if(!IMGBB_KEY) return; const down=uploadsDown();

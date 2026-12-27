@@ -1780,7 +1780,7 @@ a.q-box:hover{border-color:var(--accent)}
         <li><b>Pretending to be someone else</b>, or posting other people's work as your own.</li>
         <li><b>Spam, scams and harmful links</b>, including phishing, malware and misleading buttons.</li>
         <li><b>Harmful software.</b> No malware, viruses, or tools that steal accounts or data. A tool must do what it says.</li>
-        <li><b>Hiding AI use.</b> Mark work as AI-assisted or AI-made when AI made part of what people see, hear or read (art, music, voices, writing), with a short note saying what was AI. AI help with code or development tools doesn't need a label.</li>
+        <li><b>Hiding AI use.</b> Mark work as AI-assisted when AI made part of what people see, hear or read (art, music, voices, writing), with a short note saying what was AI. AI help with code or development tools doesn't need a label.</li>
         <li><b>Attacking the site</b>, like hacking, mass-copying content with bots, overloading the servers, or getting around a ban.</li>
       </ul>
 
@@ -1981,7 +1981,7 @@ a.q-box:hover{border-color:var(--accent)}
               </div>
               <div class="c-field c-ai-box" id="c-ai-wrap" hidden>
                 <label for="c-ai">Made with AI?</label>
-                <select id="c-ai"><option value="">No AI</option><option value="assisted">AI-assisted: I made it, AI helped somewhere</option><option value="generated">AI-made: mostly or fully generated</option></select><div class="hint">Only label AI in what people see, hear or read: art, music, voices, writing. AI help with code or tools doesn't need a label.</div>
+                <select id="c-ai"><option value="">No AI</option><option value="assisted">AI-assisted: AI made some of what people see, hear or read</option></select><div class="hint">Only label AI in what people see, hear or read: art, music, voices, writing. AI help with code or tools doesn't need a label.</div>
                 <div id="c-ainote-wrap" hidden><label for="c-ainote" style="margin-top:6px">What was made with AI?</label>
                 <input id="c-ainote" placeholder="e.g. Background was AI-assisted, character drawn by me" autocomplete="off"></div>
               </div>
@@ -2031,7 +2031,7 @@ a.q-box:hover{border-color:var(--accent)}
             </div>
             <div id="a-body" class="a-body is-empty" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Article text" data-ph="Write your article… Use Heading to split it into parts."></div>
             <div class="c-field"><label for="a-note">Text for the feed <i>(optional, shown above the article card. Hashtags go here)</i></label><input id="a-note" maxlength="500" placeholder="New devlog is up! #gamedev" autocomplete="off"></div>
-            <div class="c-field"><label for="a-ai">Made with AI?</label><select id="a-ai" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px"><option value="">No AI</option><option value="assisted">AI-assisted: I wrote it, AI helped somewhere</option><option value="generated">AI-made: mostly or fully generated</option></select><div class="hint">Only label AI in what people see, hear or read: art, music, voices, writing. AI help with code or tools doesn't need a label.</div>
+            <div class="c-field"><label for="a-ai">Made with AI?</label><select id="a-ai" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px"><option value="">No AI</option><option value="assisted">AI-assisted: AI made some of what people see, hear or read</option></select><div class="hint">Only label AI in what people see, hear or read: art, music, voices, writing. AI help with code or tools doesn't need a label.</div>
               <div id="a-ainote-wrap" hidden style="margin-top:6px"><label for="a-ainote">What was made with AI?</label><input id="a-ainote" maxlength="150" placeholder="e.g. Cover image made with AI, text is mine" autocomplete="off"></div></div>
             <div id="a-comm-slot"></div>
             <div class="c-tools a-foot"><button type="button" class="icon-btn" id="a-comm-btn" aria-expanded="false" aria-controls="c-comm-pick" title="Post to a community" aria-label="Post to a community"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5M15 14.5c2.5 0 4.5 1.6 5 4.5"/></svg></button><span class="c-count" id="a-count">0 / 20,000</span><span class="sp"></span><button type="button" class="btn ghost" id="a-discard">Discard</button><button type="button" class="btn primary" id="a-publish" disabled>Publish article</button></div>
@@ -2183,7 +2183,7 @@ a.q-box:hover{border-color:var(--accent)}
       <h2 id="h-about">Posting for your team</h2>
       <p>If you're posting something you worked on with others, like your team's game, use <b>About this upload</b> to say who made it and link the official page. It's shown as your own words, with the real web address of the link. If the other people are on Power Creep, credit them under <b>Made with</b> too. Uploads with an About note that get reported as not your content are hidden until staff check them.</p>
       <h2 id="h-ai">AI labels</h2>
-      <p>If AI made part of what people see, hear or read (art, music, voices, writing), add a label: <b>AI-assisted</b> if you made it and AI helped somewhere, or <b>AI-made</b> if it was mostly generated. Add a short note saying what was AI. AI help with code or development tools doesn't need a label, the same as on Steam.</p><p>AI-assisted work shows a small <b>i</b> next to its labels; tap it to read the note. AI-made work shows an <b>AI</b> label. You can hide AI content in <b>Settings</b>, and unlabeled AI work can be reported.</p>
+      <p>If AI made part of what people see, hear or read (art, music, voices, writing), add the <b>AI-assisted</b> label. Add a short note saying what was AI. AI help with code or development tools doesn't need a label, the same as on Steam.</p><p>AI-assisted work shows a small <b>i</b> next to its labels; tap it to read the note. You can hide AI-assisted work in <b>Settings</b>, and unlabeled AI work can be reported.</p>
 
       <h2 id="h-safety">Muting, blocking and reporting</h2>
       <ul>
@@ -2295,7 +2295,7 @@ const CATS = {
   spam:{n:"Spam or scam link",d:"Misleading link, phishing or ads",sev:"var(--accent)",rank:2},
   impersonation:{n:"Pretending to be someone",d:"Uses another person's name, art or identity",sev:"var(--ai)",rank:1},
   malware:{n:"Harmful software",d:"Malware, a virus, or a download that isn't what it says",sev:"var(--danger)",rank:0},
-  ai:{n:"Undisclosed AI",d:"Looks AI-made but has no AI label",sev:"var(--ai)",rank:2},
+  ai:{n:"Undisclosed AI",d:"Uses AI but has no AI label",sev:"var(--ai)",rank:2},
   other:{n:"Something else",d:"Tell staff what's wrong below",sev:"var(--muted)",rank:3}
 };
 /* ===================== CONFIG =====================
@@ -2399,7 +2399,7 @@ const cleanAbout=a=>{ if(!a||typeof a!=="object") return null; const n=String(a.
   try{ const u=new URL(String(a.l||"")); if(u.protocol==="https:") l=u.href.slice(0,300); }catch(_){}
   return n||l?{n,l}:null; };
 const hostOf=u=>{ try{ return new URL(u).hostname.replace(/^www\./,""); }catch(_){ return ""; } };
-const cleanAi=a=>a&&["assisted","generated"].includes(a.lvl)?{lvl:a.lvl,note:String(a.note||"").slice(0,200)}:null;
+const cleanAi=a=>a&&["assisted","generated"].includes(a.lvl)?{lvl:"assisted",note:String(a.note||"").slice(0,200)}:null;
 function cleanLinks(L){
   if(!Array.isArray(L)) return [];
   return L.slice(0,8).map(l=>{ if(!l||typeof l.url!=="string") return null; let u; try{u=new URL(l.url)}catch(_){return null}
@@ -3207,7 +3207,7 @@ function openForm(type,ex){
           <input id="f-about-l" maxlength="300" placeholder="Official page, like a store page (https://…)" autocomplete="off" style="margin-top:6px"><div class="hint" id="f-about-l-msg">For posting on your team's or someone else's behalf. It's shown as your own words. If it's reported as not your content, it's hidden until staff check it.</div></div>
         ${!ex?commShareFieldHtml():""}
         <div class="field"><label for="f-ai">Made with AI?</label>
-          <select id="f-ai"><option value="">No AI used</option><option value="assisted">AI-assisted: I made it, AI helped somewhere</option><option value="generated">AI-made: mostly or fully generated</option></select><div class="hint">Only label AI in what people see, hear or read: art, music, voices, writing. AI help with code or tools doesn't need a label.</div></div>
+          <select id="f-ai"><option value="">No AI</option><option value="assisted">AI-assisted: AI made some of what people see, hear or read</option></select><div class="hint">Only label AI in what people see, hear or read: art, music, voices, writing. AI help with code or tools doesn't need a label.</div></div>
         <div class="field" id="f-ainote-wrap" hidden><label for="f-ainote">What was made with AI?</label><textarea id="f-ainote" placeholder="e.g. Music is mine, cover art made with AI"></textarea></div>
         ${ex?`<div class="field"><label for="f-update">What's new? <i>(optional)</i></label><textarea id="f-update" placeholder="e.g. Version 1.2 is out: new chapter, better controls"></textarea></div>
         <label class="opt" style="align-items:center"><input type="checkbox" id="f-share"><div><b>Share this update in the feed</b><span>Your followers see it in their Following feed</span></div></label>`:""}
@@ -3870,7 +3870,7 @@ function openSettings(){
           <div class="field"><label for="ps-gb">Who can write in your guestbook</label>
             <select id="ps-gb"><option value="everyone">Everyone</option><option value="following">Only people I follow</option><option value="off">Nobody (close it)</option></select></div>
           <div class="field"><label>AI content</label>
-            <div class="seg" role="group" aria-label="AI content filter">${[["all","Show all"],["nogen","No AI-made"],["none","No AI"]].map(([k,n])=>`<button type="button" data-f="${k}" aria-pressed="${state.filter===k}">${n}</button>`).join("")}</div>
+            <div class="seg" role="group" aria-label="AI content filter">${[["all","Show all"],["none","Hide AI-assisted"]].map(([k,n])=>`<button type="button" data-f="${k}" aria-pressed="${state.filter===k}">${n}</button>`).join("")}</div>
             <div class="hint">Saved right away. Applies to the feed, browse pages, search and every profile.</div></div>
           ${passwordHtml()}
           ${safetyHtml()}
@@ -4908,7 +4908,7 @@ $("#composer").addEventListener("submit",postFromComposer);
 $("#c-add-img").innerHTML=imgSvg; $("#c-add-img").title="Add image links"; $("#c-add-img").setAttribute("aria-label","Add image links");
 $("#c-emoji").innerHTML=smileSvg; $("#c-emoji").title="Emoji"; $("#c-emoji").setAttribute("aria-label","Add emoji");
 window.addEventListener("hashchange",route);
-try{const f=localStorage.getItem("pc-ai-filter");if(f){state.filter=f;document.querySelectorAll("[data-f]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f))}}catch(_){}
+try{let f=localStorage.getItem("pc-ai-filter");if(f==="nogen")f="all";if(f==="all"||f==="none"){state.filter=f;document.querySelectorAll("[data-f]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f))}}catch(_){}
 
 const STK={
  bolt:{n:"Power Up",r:"common",svg:`<rect x="6" y="6" width="88" height="88" rx="22" fill="#fff"/><rect x="11" y="11" width="78" height="78" rx="18" fill="#18181b"/><path d="M57 18L30 54h16l-5 28 29-38H53z" fill="#ff3b36"/>`},

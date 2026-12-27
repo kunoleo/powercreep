@@ -757,6 +757,27 @@ body[data-swipe="right"] main>section:not([hidden]){animation:pc-swr .28s ease-o
 .card-labels{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}
 .card-labels .chip{font-size:11px;padding:2px 8px;line-height:1.5}
 .card-labels .ai-chip{line-height:1.5}
+.ai-chip.info{width:20px;height:20px;padding:0;border-radius:50%;display:inline-grid;place-items:center;font-family:Georgia,serif;font-style:italic;font-weight:700;font-size:12px;text-transform:none;letter-spacing:0;color:var(--muted);background:transparent;border:1.5px solid currentColor;cursor:pointer;line-height:1}
+.repo-th{background:#0d1117!important;color:#c9d1d9;font-family:var(--f-mono);display:grid;align-content:center;justify-items:start;gap:6px;padding:14px 16px;text-align:left;cursor:pointer}
+.repo-th .rn{font-size:15px;font-weight:700;color:#58a6ff;overflow-wrap:anywhere}.repo-th .rd{color:#8b949e;font-family:var(--f-body);font-size:12.5px;line-height:1.35}
+.tool-ico{font-size:44px}
+.os-chip{font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
+.os-pick{display:flex;gap:6px;flex-wrap:wrap}.os-pick label{cursor:pointer}.os-pick input{position:absolute;opacity:0;pointer-events:none}
+.os-pick span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
+.os-pick input:checked+span{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}.os-pick input:focus-visible+span{outline:2px solid var(--accent)}
+.br-src{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:12px}.br-src .lbl{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.src-t{border:1px solid var(--line);background:none;color:var(--muted);border-radius:999px;padding:3px 11px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.src-t.on{background:var(--surface-2);color:var(--ink);border-color:var(--ink)}
+.fb-box{margin-top:10px;border:1px solid color-mix(in srgb,#3b8cff 45%,transparent);background:color-mix(in srgb,#3b8cff 12%,transparent);border-radius:10px;padding:8px 11px;font-size:14px;overflow-wrap:anywhere}
+.fb-box .fb-h{display:block;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#3b8cff;margin-bottom:2px}
+.help-tag{display:inline-block;margin-left:6px;font-size:11.5px;font-weight:800;color:var(--ok);background:var(--ok-soft);border-radius:999px;padding:1px 8px}
+.help-btn{color:#3b8cff!important;font-weight:700}.help-btn.on{color:var(--ok)!important}
+#c-fb-btn{font-size:13px;font-weight:700;width:auto;padding:0 8px}#c-fb-btn.on{color:#3b8cff}
+.about-box{border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:13.5px;display:grid;gap:3px;overflow-wrap:anywhere}
+.about-box>b{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}.about-box a{font-weight:700;color:var(--accent);width:max-content;max-width:100%}
+.info-pop{position:absolute;z-index:200;background:var(--card,var(--bg));color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:8px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.info-pop .about-box{border:0;padding:0}
+.ai-chip.info:hover,.ai-chip.info:focus-visible{color:var(--ink)}
 .cz-badges{display:flex;flex-wrap:wrap;gap:6px}
 .bdg-t{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:3px 11px 3px 4px;font:inherit;font-size:12.5px;font-weight:700;opacity:.7}
 .bdg-t svg{width:22px;height:22px;filter:grayscale(.8)}
@@ -1289,7 +1310,6 @@ svg.stk{display:block}
 /* ---------- Stories ---------- */
 .thumb.tall{aspect-ratio:3/4}
 .thumb.story-cv{background:linear-gradient(160deg,var(--sc1),var(--sc2))}
-.thumb.story-cv::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7%;background:rgba(0,0,0,.25);z-index:1}
 .cv-t{position:absolute;left:12%;right:8%;bottom:10%;font-family:var(--f-display);font-weight:800;font-size:19px;line-height:1.15;text-align:left;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.35);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
 .grid.stories{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
 .chip.st{background:var(--surface-2);color:var(--ink)}
@@ -1698,6 +1718,7 @@ a.q-box:hover{border-color:var(--accent)}
       <a href="#art" id="nav-art"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.6-.8 1.6-1.6 0-.9-.7-1.2-.7-2 0-.9.7-1.6 1.6-1.6H17a4 4 0 0 0 4-4C21 6.8 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/></svg>Art</a>
       <a href="#music" id="nav-music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>Music</a>
       <a href="#videos" id="nav-videos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg>Videos</a>
+      <a href="#tools" id="nav-tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5a4 4 0 0 0 5 5L12 18a2.1 2.1 0 0 1-3-3z"/><path d="M14.5 5.5L17 3l4 4-2.5 2.5"/><path d="M4 20l4-4"/></svg>Tools</a>
       <a href="#stories" id="nav-stories"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21a2 2 0 0 1 2-2h13v2H6"/><path d="M9 7h6"/></svg>Stories</a>
       <a href="#profile" id="nav-profile" hidden>Profile</a>
       <a href="#staff" id="nav-staff" hidden>Staff inbox<span class="count" id="staff-count" hidden></span></a>
@@ -1732,7 +1753,7 @@ a.q-box:hover{border-color:var(--accent)}
     <article class="legal" id="doc-terms" hidden>
       <h1>Terms of Use</h1>
       <p class="legal-date">Last updated 29 October 2026</p>
-      <div class="legal-short"><b>The short version:</b> Be decent. Only post your own work. Label anything made with AI. Don't break the law. You're responsible for what you post, link and send.</div>
+      <div class="legal-short"><b>The short version:</b> Be decent. Only post your own work. Label AI art, music, voices and writing. Don't break the law. You're responsible for what you post, link and send.</div>
       <p>Power Creep is a free place to gather the work you've posted all over the internet. By making an account or using the site, you agree to these terms. They're written to be read, so please do.</p>
 
       <h2>1. Who can use Power Creep</h2>
@@ -1758,7 +1779,8 @@ a.q-box:hover{border-color:var(--accent)}
         <li><b>Encouraging self-harm</b> or dangerous acts.</li>
         <li><b>Pretending to be someone else</b>, or posting other people's work as your own.</li>
         <li><b>Spam, scams and harmful links</b>, including phishing, malware and misleading buttons.</li>
-        <li><b>Hiding AI use.</b> Mark work as AI-assisted or AI-made when it is, with a short note saying what was AI.</li>
+        <li><b>Harmful software.</b> No malware, viruses, or tools that steal accounts or data. A tool must do what it says.</li>
+        <li><b>Hiding AI use.</b> Mark work as AI-assisted or AI-made when AI made part of what people see, hear or read (art, music, voices, writing), with a short note saying what was AI. AI help with code or development tools doesn't need a label.</li>
         <li><b>Attacking the site</b>, like hacking, mass-copying content with bots, overloading the servers, or getting around a ban.</li>
       </ul>
 
@@ -1887,6 +1909,7 @@ a.q-box:hover{border-color:var(--accent)}
           <tr><td><code>pc-ai-filter</code></td><td>Remembers your AI content filter.</td><td>Until you clear it</td></tr>
           <tr><td><code>pc-theme</code></td><td>Remembers if you picked dark or light mode.</td><td>Until you clear it</td></tr>
           <tr><td><code>pc-recent-emoji</code></td><td>Remembers the emoji you used last.</td><td>Until you clear it</td></tr>
+          <tr><td><code>pc-bsrc</code></td><td>Remembers which sources you turned off on the browse pages.</td><td>Until you clear it</td></tr>
           <tr><td><code>pc-ftab</code></td><td>Remembers if you picked the Following or For you feed.</td><td>Until you clear it</td></tr>
         </tbody>
       </table></div>
@@ -1958,9 +1981,14 @@ a.q-box:hover{border-color:var(--accent)}
               </div>
               <div class="c-field c-ai-box" id="c-ai-wrap" hidden>
                 <label for="c-ai">Made with AI?</label>
-                <select id="c-ai"><option value="">No AI</option><option value="assisted">AI-assisted: I made it, AI helped somewhere</option><option value="generated">AI-made: mostly or fully generated</option></select>
+                <select id="c-ai"><option value="">No AI</option><option value="assisted">AI-assisted: I made it, AI helped somewhere</option><option value="generated">AI-made: mostly or fully generated</option></select><div class="hint">Only label AI in what people see, hear or read: art, music, voices, writing. AI help with code or tools doesn't need a label.</div>
                 <div id="c-ainote-wrap" hidden><label for="c-ainote" style="margin-top:6px">What was made with AI?</label>
                 <input id="c-ainote" placeholder="e.g. Background was AI-assisted, character drawn by me" autocomplete="off"></div>
+              </div>
+              <div class="c-field" id="c-fb-wrap" hidden>
+                <label for="c-fb">What do you want feedback on?</label>
+                <input id="c-fb" maxlength="200" placeholder="e.g. Does the first level feel too hard?" autocomplete="off">
+                <div class="hint">You can mark up to 3 comments as helpful. They get +15 XP and ⚡10.</div>
               </div>
               <div id="c-comm-chip"></div>
               <div class="c-comm-pick" id="c-comm-pick" hidden></div>
@@ -1971,6 +1999,7 @@ a.q-box:hover{border-color:var(--accent)}
                 <button type="button" class="icon-btn" id="c-comm-btn" aria-expanded="false" aria-controls="c-comm-pick" title="Post to a community" aria-label="Post to a community"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5M15 14.5c2.5 0 4.5 1.6 5 4.5"/></svg></button>
                 <button type="button" class="icon-btn" id="c-poll-btn" aria-expanded="false" aria-controls="c-poll-wrap" title="Add a poll" aria-label="Add a poll"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor;stroke:none"><rect x="4.5" y="4" width="4" height="16" rx=".6"/><rect x="10.5" y="11" width="4" height="9" rx=".6"/><rect x="16.5" y="8" width="4" height="12" rx=".6"/></svg></button>
                 <span class="fmt-btns" role="group" aria-label="Text formatting"><button type="button" class="icon-btn" data-fmt="**" title="Bold (Ctrl+B)" aria-label="Bold"><b>B</b></button><button type="button" class="icon-btn" data-fmt="*" title="Italic (Ctrl+I)" aria-label="Italic"><i>I</i></button><button type="button" class="icon-btn" data-fmt="__" title="Underline (Ctrl+U)" aria-label="Underline"><u>U</u></button><button type="button" class="icon-btn" data-fmt="~~" title="Strikethrough" aria-label="Strikethrough"><s>S</s></button><button type="button" class="icon-btn" data-fmt="# " title="Big text (whole line)" aria-label="Big text"><span style="font-weight:800;font-size:15px">T</span><span style="font-size:10px;font-weight:800">T</span></button></span>
+                <button type="button" class="icon-btn" id="c-fb-btn" aria-expanded="false" aria-controls="c-fb-wrap" title="Ask for feedback">🙋 Feedback</button>
                 <button type="button" class="icon-btn" id="c-ai-btn" aria-expanded="false" aria-controls="c-ai-wrap">AI label</button>
                 <span class="c-count" id="c-count">500</span>
                 <button class="btn primary" id="c-post" disabled>Post</button>
@@ -2002,7 +2031,7 @@ a.q-box:hover{border-color:var(--accent)}
             </div>
             <div id="a-body" class="a-body is-empty" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Article text" data-ph="Write your article… Use Heading to split it into parts."></div>
             <div class="c-field"><label for="a-note">Text for the feed <i>(optional, shown above the article card. Hashtags go here)</i></label><input id="a-note" maxlength="500" placeholder="New devlog is up! #gamedev" autocomplete="off"></div>
-            <div class="c-field"><label for="a-ai">Made with AI?</label><select id="a-ai" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px"><option value="">No AI</option><option value="assisted">AI-assisted: I wrote it, AI helped somewhere</option><option value="generated">AI-made: mostly or fully generated</option></select>
+            <div class="c-field"><label for="a-ai">Made with AI?</label><select id="a-ai" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px"><option value="">No AI</option><option value="assisted">AI-assisted: I wrote it, AI helped somewhere</option><option value="generated">AI-made: mostly or fully generated</option></select><div class="hint">Only label AI in what people see, hear or read: art, music, voices, writing. AI help with code or tools doesn't need a label.</div>
               <div id="a-ainote-wrap" hidden style="margin-top:6px"><label for="a-ainote">What was made with AI?</label><input id="a-ainote" maxlength="150" placeholder="e.g. Cover image made with AI, text is mine" autocomplete="off"></div></div>
             <div id="a-comm-slot"></div>
             <div class="c-tools a-foot"><button type="button" class="icon-btn" id="a-comm-btn" aria-expanded="false" aria-controls="c-comm-pick" title="Post to a community" aria-label="Post to a community"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5M15 14.5c2.5 0 4.5 1.6 5 4.5"/></svg></button><span class="c-count" id="a-count">0 / 20,000</span><span class="sp"></span><button type="button" class="btn ghost" id="a-discard">Discard</button><button type="button" class="btn primary" id="a-publish" disabled>Publish article</button></div>
@@ -2011,6 +2040,7 @@ a.q-box:hover{border-color:var(--accent)}
         <div class="feed-tabs" role="tablist">
           <button role="tab" id="ftab-following" data-ftab="following" aria-selected="true">Following</button>
           <button role="tab" id="ftab-foryou" data-ftab="foryou" aria-selected="false">For you</button>
+          <button role="tab" id="ftab-feedback" data-ftab="feedback" aria-selected="false" title="Posts and uploads asking for feedback">🙋 Feedback</button>
         </div>
         <div class="new-pill-wrap"><button class="new-pill" id="new-pill" hidden></button></div>
         <div id="feed-top"></div>
@@ -2043,13 +2073,6 @@ a.q-box:hover{border-color:var(--accent)}
 
     <div class="bar">
       <div class="tabs" role="tablist" id="tabs"></div>
-      <div class="filter"><span>AI content</span>
-        <div class="seg" role="group" aria-label="AI content filter" id="ai-filter">
-          <button data-f="all" aria-pressed="true">Show all</button>
-          <button data-f="nogen" aria-pressed="false">Hide AI-made</button>
-          <button data-f="none" aria-pressed="false">Hide any AI</button>
-        </div>
-      </div>
     </div>
     <div class="grid" id="grid"></div>
 
@@ -2057,8 +2080,7 @@ a.q-box:hover{border-color:var(--accent)}
 
 
   <section id="view-browse" hidden>
-    <div class="br-head"><div><h1 id="br-title">Games</h1><p class="meta" id="br-desc"></p></div>
-      <div class="seg" role="group" aria-label="AI content filter"><button data-f="all">Show all</button><button data-f="nogen">No AI-made</button><button data-f="none">No AI</button></div></div>
+    <div class="br-head"><div><h1 id="br-title">Games</h1><p class="meta" id="br-desc"></p></div></div>
     <div class="br-bar">
       <div class="br-sort" role="group" aria-label="Sort by">
         <button data-bsort="latest">Latest</button><button data-bsort="liked">Most liked</button><button data-bsort="discussed">Most discussed</button>
@@ -2066,6 +2088,7 @@ a.q-box:hover{border-color:var(--accent)}
       <div class="seg" id="br-days" role="group" aria-label="Time range"><button data-bdays="1">Today</button><button data-bdays="7">This week</button><button data-bdays="30">This month</button><button data-bdays="null">All time</button></div>
     </div>
     <div class="br-types" id="br-types" hidden role="group" aria-label="Type"></div>
+    <div class="br-src" id="br-src" role="group" aria-label="Where it's from"></div>
     <div class="br-tagbar"><span class="tag-find"><input id="br-tagq" maxlength="25" placeholder="# Find a tag" autocomplete="off" spellcheck="false" aria-label="Find a tag on this page"><span class="tag-sug" id="br-tagsug" hidden></span></span>
       <div class="br-tags" id="br-tags"></div></div>
     <div class="grid" id="br-grid"></div>
@@ -2076,7 +2099,7 @@ a.q-box:hover{border-color:var(--accent)}
     <article class="legal help">
       <h1>Help</h1>
       <p class="legal-date">Quick answers for using Power Creep.</p>
-      <nav class="help-toc"><a href="#help" data-hjump="h-images">Adding pictures</a><a href="#help" data-hjump="h-sizes">Avatar and header sizes</a><a href="#help" data-hjump="h-media">Adding games, music, art and videos</a><a href="#help" data-hjump="h-articles">Articles and Stories</a><a href="#help" data-hjump="h-social">Polls, reposts, saving and credits</a><a href="#help" data-hjump="h-format">Bold, italic and big text</a><a href="#help" data-hjump="h-tags">Hashtags</a><a href="#help" data-hjump="h-comm">Communities</a><a href="#help" data-hjump="h-goals">Community goals and challenges</a><a href="#help" data-hjump="h-ai">AI labels</a><a href="#help" data-hjump="h-safety">Muting, blocking and reporting</a><a href="#help" data-hjump="h-levels">Levels, quests and the shop</a></nav>
+      <nav class="help-toc"><a href="#help" data-hjump="h-images">Adding pictures</a><a href="#help" data-hjump="h-sizes">Avatar and header sizes</a><a href="#help" data-hjump="h-media">Adding games, music, art and videos</a><a href="#help" data-hjump="h-articles">Articles and Stories</a><a href="#help" data-hjump="h-social">Polls, reposts, saving and credits</a><a href="#help" data-hjump="h-format">Bold, italic and big text</a><a href="#help" data-hjump="h-tags">Hashtags</a><a href="#help" data-hjump="h-comm">Communities</a><a href="#help" data-hjump="h-goals">Community goals and challenges</a><a href="#help" data-hjump="h-tools">Tools</a><a href="#help" data-hjump="h-fb">Feedback</a><a href="#help" data-hjump="h-ai">AI labels</a><a href="#help" data-hjump="h-safety">Muting, blocking and reporting</a><a href="#help" data-hjump="h-levels">Levels, quests and the shop</a></nav>
 
       <h2 id="h-images">Adding pictures</h2>
       <p>Press <b>Upload image</b> wherever you can add a picture (posts, avatar, header and art), and pick a file from your device. In the post box you can also just paste a picture or drag it in.</p>
@@ -2151,8 +2174,16 @@ a.q-box:hover{border-color:var(--accent)}
         <li><b>Voting:</b> everyone gets 3 votes. You can't vote for yourself, and your account needs to be at least a week old to vote. Vote counts stay hidden until voting ends, so everyone gets a fair chance.</li>
         <li><b>Winners:</b> the top 3 get Volts, and 1st place also gets the <b>Challenge Winner</b> badge for their profile. You get a notification if you win.</li>
       </ul>
+      <h2 id="h-tools">Tools</h2>
+      <p>Made an app, plugin, mod or utility? Add it under <b>Tools</b> with a GitHub, GitHub Pages or itch.io link. GitHub Pages links get an <b>Open tool</b> button, and a GitHub repo link adds <b>View source</b>. Pick what it <b>works on</b> so people can find it. Power Creep only links to tools and never hosts the files.</p>
+      <p>On every browse page you can choose <b>where things are from</b>, like only SoundCloud and Bandcamp on Music. Everything is on by default, and your choice is remembered on this browser.</p>
+      <h2 id="h-fb">Feedback</h2>
+      <p>Want to know what people think? Press <b>🙋 Feedback</b> when you write a post, or tick <b>Ask for feedback</b> when you add or edit an upload, and write what you want feedback on. It shows in a blue box, and the post shows up in the <b>🙋 Feedback</b> tab of the feed.</p>
+      <p>You can mark up to 3 comments as <b>Helpful</b>. Each one gives the commenter <b>+15 XP and ⚡10</b> (they can get this up to 5 times a day, once per comment).</p>
+      <h2 id="h-about">Posting for your team</h2>
+      <p>If you're posting something you worked on with others, like your team's game, use <b>About this upload</b> to say who made it and link the official page. It's shown as your own words, with the real web address of the link. If the other people are on Power Creep, credit them under <b>Made with</b> too. Uploads with an About note that get reported as not your content are hidden until staff check them.</p>
       <h2 id="h-ai">AI labels</h2>
-      <p>If you used AI, add a label: <b>AI-assisted</b> if you made it and AI helped somewhere, or <b>AI-made</b> if it was mostly generated. Add a short note saying what was AI. People can choose to hide AI content, and unlabeled AI work can be reported.</p>
+      <p>If AI made part of what people see, hear or read (art, music, voices, writing), add a label: <b>AI-assisted</b> if you made it and AI helped somewhere, or <b>AI-made</b> if it was mostly generated. Add a short note saying what was AI. AI help with code or development tools doesn't need a label, the same as on Steam.</p><p>AI-assisted work shows a small <b>i</b> next to its labels; tap it to read the note. AI-made work shows an <b>AI</b> label. You can hide AI content in <b>Settings</b>, and unlabeled AI work can be reported.</p>
 
       <h2 id="h-safety">Muting, blocking and reporting</h2>
       <ul>
@@ -2228,9 +2259,11 @@ const PLAT = {
 };
 Object.assign(PLAT,{ao3:{n:"AO3",c:"#990000"},wattpad:{n:"Wattpad",c:"#c2410c"},royalroad:{n:"Royal Road",c:"#2b5c94"},webtoon:{n:"Webtoon",c:"#0b8a43"},tapas:{n:"Tapas",c:"#b8432f"},
   scribblehub:{n:"Scribble Hub",c:"#3d6fa8"},ffnet:{n:"FanFiction.net",c:"#33508a"},substack:{n:"Substack",c:"#c2410c"},medium:{n:"Medium",c:"#222"},gdocs:{n:"Google Docs",c:"#1a65c9"},
-  globalcomix:{n:"GlobalComix",c:"#5b3cc4"},kofi:{n:"Ko-fi",c:"#1f7aa8"},patreon:{n:"Patreon",c:"#c2410c"},web:{n:"Website",c:"#5a5f6b"}});
-const TABS = [["games","Games"],["music","Music"],["videos","Videos"],["art","Art"],["stories","Stories"]];
-const TAB_TYPE={games:"game",music:"music",videos:"video",art:"art",stories:"story"};
+  globalcomix:{n:"GlobalComix",c:"#5b3cc4"},ghpages:{n:"GitHub Pages",c:"#24292f"},kofi:{n:"Ko-fi",c:"#1f7aa8"},patreon:{n:"Patreon",c:"#c2410c"},web:{n:"Website",c:"#5a5f6b"}});
+const TABS = [["games","Games"],["music","Music"],["videos","Videos"],["art","Art"],["stories","Stories"],["tools","Tools"]];
+const TAB_TYPE={games:"game",music:"music",videos:"video",art:"art",stories:"story",tools:"tool"};
+const TOOL_OS=[["web","🌐 Web"],["win","Windows"],["mac","Mac"],["linux","Linux"],["android","Android"]];
+const toolLink=raw=>{ const pl=raw?parseLink(raw):null; return pl&&(pl.kind==="tool"||pl.plat==="itch")?pl:null; };
 const STYPES={novel:"Novel",short:"Short story",comic:"Comic",poetry:"Poetry",other:"Other"};
 // Music: what kind of release it is. Guessed from the link, and the uploader can change it.
 const MTYPES={single:"Single",ep:"EP",album:"Album",playlist:"Playlist",mix:"Mix / DJ set"};
@@ -2261,6 +2294,7 @@ const CATS = {
   sexual:{n:"Sexual or graphic",d:"Explicit, gory or shocking without warning",sev:"var(--danger)",rank:1},
   spam:{n:"Spam or scam link",d:"Misleading link, phishing or ads",sev:"var(--accent)",rank:2},
   impersonation:{n:"Pretending to be someone",d:"Uses another person's name, art or identity",sev:"var(--ai)",rank:1},
+  malware:{n:"Harmful software",d:"Malware, a virus, or a download that isn't what it says",sev:"var(--danger)",rank:0},
   ai:{n:"Undisclosed AI",d:"Looks AI-made but has no AI label",sev:"var(--ai)",rank:2},
   other:{n:"Something else",d:"Tell staff what's wrong below",sev:"var(--muted)",rank:3}
 };
@@ -2360,6 +2394,11 @@ function hueOf(id){ let x=0; for(const ch of String(id)) x=(x*31+ch.charCodeAt(0
 
 /* Everything read from the database is checked again before it's shown,
    so a hand-crafted row can't sneak in a bad link or script. */
+const cleanFb=f=>typeof f==="string"&&f.trim()?f.trim().slice(0,200):null;
+const cleanAbout=a=>{ if(!a||typeof a!=="object") return null; const n=String(a.n||"").trim().slice(0,200); let l=null;
+  try{ const u=new URL(String(a.l||"")); if(u.protocol==="https:") l=u.href.slice(0,300); }catch(_){}
+  return n||l?{n,l}:null; };
+const hostOf=u=>{ try{ return new URL(u).hostname.replace(/^www\./,""); }catch(_){ return ""; } };
 const cleanAi=a=>a&&["assisted","generated"].includes(a.lvl)?{lvl:a.lvl,note:String(a.note||"").slice(0,200)}:null;
 function cleanLinks(L){
   if(!Array.isArray(L)) return [];
@@ -2420,6 +2459,8 @@ function parseLink(raw){
   if(h==="store.steampowered.com"&&path.startsWith("/app/")) return {plat:"steam",kind:"game",url:u.href};
   if(h==="artstation.com"&&path.startsWith("/artwork/")) return {plat:"artstation",kind:"post",url:u.href};
   if(h==="bsky.app"&&path.includes("/post/")) return {plat:"bluesky",kind:"post",url:u.href};
+  if(h==="github.com"){ const seg=path.split("/").filter(Boolean); return seg.length>=2&&/^[\w.-]+$/.test(seg[0])&&/^[\w.-]+$/.test(seg[1])?{plat:"github",kind:"tool",repo:seg[0]+"/"+seg[1].replace(/\.git$/,""),url:u.href}:{plat:null,kind:"unknown"}; }
+  if(h.endsWith(".github.io")) return {plat:"ghpages",kind:"tool",url:u.href};
   if(IMG_HOSTS.some(x=>u.hostname===x||u.hostname.endsWith("."+x))) return {plat:"image",kind:"image",img:u.href};
   return {plat:null,kind:"unknown"};
 }
@@ -2467,7 +2508,7 @@ function itemFromRow(m){
   const d=m.data||{}, type=TAB_TYPE[m.tab];
   if(!type) return null;
   const it={id:m.id,owner:m.owner,tab:m.tab,title:String(m.title||"Untitled").slice(0,100),ai:cleanAi(m.ai),
-    updated:m.updated_at?Date.parse(m.updated_at):null,h:hueOf(m.id),sq:type==="music"||type==="art"?1:0,hidden:m.hidden,raw:d,desc:typeof d.desc==="string"?d.desc.slice(0,1000):""};
+    updated:m.updated_at?Date.parse(m.updated_at):null,h:hueOf(m.id),sq:type==="music"||type==="art"?1:0,hidden:m.hidden,raw:d,desc:typeof d.desc==="string"?d.desc.slice(0,1000):"",fb:cleanFb(d.fb),about:cleanAbout(d.about)};
   if(type==="story"){ const sl=storyLink(d.link); if(!sl) return null; Object.assign(it,sl,{story:1,tall:1,sq:0});
     const cp=d.cover?parseLink(d.cover):null; if(cp&&cp.kind==="image") it.img=cp.img;
     it.stype=d.stype==="lightnovel"?"novel":STYPES[d.stype]?d.stype:"other"; it.status=SSTATUS[d.status]?d.status:null;
@@ -2476,13 +2517,16 @@ function itemFromRow(m){
     it.likes=m.like_count||0; it.cc=m.comment_count||0; it.reposts=m.repost_count||0; it.liked=myMediaLikes.has(m.id); it.created=m.created_at;
     const old=MEDIA[it.id]; if(old&&old.comments) it.comments=old.comments;
     MEDIA[it.id]=it; return it; }
-  const pl=d.link?parseLink(d.link):null, want={game:["game"],music:["audio","playlist"],video:["video","playlist"],art:["post","game"]}[type];
+  const pl=d.link?(type==="tool"?toolLink(d.link):parseLink(d.link)):null, want={game:["game"],music:["audio","playlist"],video:["video","playlist"],art:["post","game"],tool:["tool","game"]}[type];
   if(pl&&want.includes(pl.kind)){ Object.assign(it,pl); delete it.kind; } else if(type!=="art") return null;
+  if(type==="tool"){ it.tool=1; const sp=d.src?parseLink(d.src):null;
+    if(sp&&sp.plat==="github"){ it.srcUrl=sp.url; it.repo=it.repo||sp.repo; } else if(it.plat==="github") it.srcUrl=it.url;
+    it.os=[...new Set((Array.isArray(d.os)?d.os:[]).filter(o=>TOOL_OS.some(x=>x[0]===o)))]; if(it.plat==="ghpages"&&!it.os.includes("web")) it.os.unshift("web"); }
   if(type==="game"){ it.game=1; const tp=d.trailer?parseLink(d.trailer):null; if(tp&&tp.yt) it.yt=tp.yt; if(tp&&tp.vimeo) it.vimeo=tp.vimeo; }
-  if(type==="game"||type==="art"||type==="music"){ const cp=d.cover?parseLink(d.cover):null; if(cp&&cp.kind==="image") it.img=cp.img; }
+  if(type==="game"||type==="art"||type==="music"||type==="tool"){ const cp=d.cover?parseLink(d.cover):null; if(cp&&cp.kind==="image") it.img=cp.img; }
   if(type==="art"){ if(!it.img) return null; it.plat=it.plat||"image"; if(!it.url) it.url=it.img; }
   if(type==="music"){ it.stype=MTYPES[d.stype]?d.stype:guessMType(pl); it.coll=MTYPES[it.stype]; }
-  it.meta=type==="game"?`Game on ${PLAT[it.plat].n}${it.yt||it.vimeo?" · with trailer":""}`:type==="art"?"Art":type==="music"?`${it.coll||"Track"} on ${PLAT[it.plat].n}`:`${it.coll||"Video"} on ${PLAT[it.plat].n}`;
+  it.meta=type==="tool"?`Tool on ${PLAT[it.plat].n}`:type==="game"?`Game on ${PLAT[it.plat].n}${it.yt||it.vimeo?" · with trailer":""}`:type==="art"?"Art":type==="music"?`${it.coll||"Track"} on ${PLAT[it.plat].n}`:`${it.coll||"Video"} on ${PLAT[it.plat].n}`;
   it.tags=(Array.isArray(m.tags)?m.tags:[]).map(cleanTag).filter(Boolean).slice(0,5);
   it.likes=m.like_count||0; it.cc=m.comment_count||0; it.reposts=m.repost_count||0; it.liked=myMediaLikes.has(m.id); it.created=m.created_at;
   const old=MEDIA[it.id]; if(old&&old.comments) it.comments=old.comments;
@@ -2498,7 +2542,7 @@ function postFromRow(r){
   const old=posts.find(p=>p.id===r.id);
   const images=(Array.isArray(r.images)?r.images:[]).map(x=>parseLink(x&&x.img)).filter(pl=>pl&&pl.kind==="image").slice(0,4).map(pl=>({img:pl.img}));
   const p={id:r.id,author:r.author,u:keyOf(r.author),t:Date.parse(r.created_at),text:String(r.text||""),images,ai:cleanAi(r.ai),
-    kind:r.kind==="article"?null:r.kind,itemId:r.media_id,likes:r.like_count||0,cc:r.comment_count||0,comments:old?old.comments:null,liked:myLikes.has(r.id),hidden:r.hidden};
+    kind:r.kind==="article"?null:r.kind,itemId:r.media_id,likes:r.like_count||0,cc:r.comment_count||0,comments:old?old.comments:null,liked:myLikes.has(r.id),hidden:r.hidden,feedback:cleanFb(r.feedback)};
   if(r.kind==="article"&&r.article&&typeof r.article==="object"){ const a=r.article, cv=a.c?parseLink(a.c):null;
     p.art={t:String(a.t||"Untitled").slice(0,120),s:String(a.s||"").slice(0,200),c:cv&&cv.kind==="image"?cv.img:null,x:String(a.x||"").slice(0,300),w:Math.max(0,+a.w||0)|0,rv:a.r===true,
       rs:a.r===true&&RSUBJ[a.rs]?a.rs:"other",rn:a.r===true&&Number.isInteger(a.rn)&&a.rn>=1&&a.rn<=10?a.rn:null,rl:a.r===true&&typeof a.rl==="string"&&reviewLinkOk(a.rl)?a.rl:null,
@@ -2599,11 +2643,12 @@ function markSeen(id){ const it=MEDIA[id]; if(!it||!isNewUpdate(it)) return; UPD
   try{ localStorage.setItem("pc-upd-seen",JSON.stringify(UPD_SEEN)); }catch(_){}
   setTimeout(()=>{ document.querySelectorAll(`[data-mopen="${id}"]`).forEach(b=>{ const u=b.closest(".card")?.querySelector(".upd"); if(u) u.remove(); }); },0); }
 document.addEventListener("click",e=>{ const t=e.target.closest("[data-mopen],[data-play]"); if(t) markSeen(t.dataset.mopen||t.dataset.play); },true);
-const aiShort = ai => ai.lvl==="generated"?"AI":"ASSISTED";
+const aiShort = ai => ai.lvl==="generated"?"AI":"i";
+const aiCls = ai => ai.lvl==="generated"?"ai-chip":"ai-chip info";
 // Platform first, then the AI label: [itch.io] [ASSISTED]
 function labelsHtml(it){ const full=it.ai?(it.ai.lvl==="generated"?"AI-made":"AI-assisted")+(it.ai.note?": "+it.ai.note:""):"";
-  const c=it.story?`<span class="chip" style="--c:${PLAT[it.plat].c}">${esc(platName(it))}</span><span class="chip st">${esc(STYPES[it.stype])}</span>`:chip(it.plat), a=it.ai?`<button class="ai-chip" title="${esc(full)}" data-ainote="${esc(full)}">${aiShort(it.ai)}</button>`:"";
-  return c||a?`<div class="card-labels">${c}${a}</div>`:""; }
+  const c=it.story?`<span class="chip" style="--c:${PLAT[it.plat].c}">${esc(platName(it))}</span><span class="chip st">${esc(STYPES[it.stype])}</span>`:chip(it.plat), live=it.id&&it.id!=="draft"&&MEDIA[it.id], a=it.ai||it.about?`<button class="${it.ai?aiCls(it.ai):"ai-chip info"}" title="${esc(full||"About this upload")}" aria-label="${esc(full||"About this upload")}" ${live?`data-info="${it.id}"`:`data-ainote="${esc(full||(it.about?it.about.n:""))}"`}>${it.ai?aiShort(it.ai):"i"}</button>`:"";
+  const oc=osChips(it); return c||a||oc?`<div class="card-labels">${c}${oc}${a}</div>`:""; }
 const flagSvg = `<svg viewBox="0 0 24 24"><path d="M4 21V4m0 0h12l-2 4 2 4H4"/></svg>`;
 const playSvg = `<svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg>`;
 
@@ -2658,7 +2703,13 @@ function renderTabs(){
     return `<button role="tab" id="tab-${k}" aria-selected="${state.tab===k}" data-tab="${k}">${dot}${n}${lock}${c===null?"":`<small>${c}</small>`}</button>`;
   }).join("");
 }
+function toolThumb(it){ const live=it.id&&it.id!=="draft"&&MEDIA[it.id], at=live?`data-mopen="${it.id}"`:`tabindex="-1" type="button"`;
+  if(it.img) return `<button class="thumb is-img" style="${grad(it.h)}" ${at} aria-label="Open ${esc(it.title)}"><img class="thumb-img" src="${esc(it.img)}" alt="" loading="lazy" onerror="this.remove()"></button>`;
+  if(it.repo) return `<button class="thumb repo-th" ${at} aria-label="Open ${esc(it.title)}"><span class="rn">${esc(it.repo)}</span>${it.desc?`<span class="rd">${esc(it.desc.slice(0,110))}${it.desc.length>110?"…":""}</span>`:""}</button>`;
+  return `<button class="thumb" style="${grad(it.h)}" ${at} aria-label="Open ${esc(it.title)}"><span class="tool-ico" aria-hidden="true">🛠️</span></button>`; }
+const osChips=it=>it.tool&&it.os&&it.os.length?it.os.map(o=>`<span class="os-chip">${esc((TOOL_OS.find(x=>x[0]===o)||[o,o])[1])}</span>`).join(""):"";
 function thumbHtml(it){
+  if(it.tool) return toolThumb(it);
   if(it.story){ const c=`thumb tall story-cv`, st=`--sc1:hsl(${it.h[0]} 45% 30%);--sc2:hsl(${it.h[1]} 55% 46%)`;
     const img=it.img?`<img class="thumb-img" src="${esc(it.img)}" alt="" loading="lazy" onerror="this.remove()">`:"";
     return `<a class="${c}" style="${st}" href="${esc(it.url)}" target="_blank" rel="noopener nofollow ugc" aria-label="Read ${esc(it.title)} on ${esc(platName(it))}"><span class="cv-t">${esc(it.title)}</span>${img}</a>`; }
@@ -2786,8 +2837,8 @@ function renderGrid(){
   let html=vis.map(it=>cardHtml(it,false)).join("");
   const hidden=all.length-vis.length;
   if(!all.length) html=`<div class="empty">Nothing here yet.</div>`;
-  else if(!vis.length) html=`<div class="empty">All ${all.length} items in this tab are hidden by your AI filter.</div>`;
-  else if(hidden) html+=`<div class="hidden-note">${hidden} item${hidden>1?"s":""} hidden by your AI filter.</div>`;
+  else if(!vis.length) html=`<div class="empty">All ${all.length} items in this tab are hidden by your AI filter (change it in Settings).</div>`;
+  else if(hidden) html+=`<div class="hidden-note">${hidden} item${hidden>1?"s":""} hidden by your AI filter (change it in Settings).</div>`;
   $("#grid").innerHTML=html;
   if(LIVE) fillScThumbs();
 }
@@ -3104,7 +3155,8 @@ const TYPES={
   music:{n:"Music",d:"A track, album or playlist",hosts:"SoundCloud, Spotify, Bandcamp",tab:"music",sq:1},
   video:{n:"Video",d:"A video or stream",hosts:"YouTube, Vimeo, Twitch",tab:"videos"},
   art:{n:"Art",d:"An image, with an optional link to the post",hosts:"Image links, plus posts on ArtStation, DeviantArt, Bluesky, X, Reddit, Tumblr, Newgrounds or Game Jolt",tab:"art",sq:1},
-  story:{n:"Story",d:"A novel, short story, comic or poem you posted somewhere else",hosts:"AO3, Wattpad, Royal Road, Webtoon, Tapas, itch.io, a blog or any website",tab:"stories",tall:1}
+  story:{n:"Story",d:"A novel, short story, comic or poem you posted somewhere else",hosts:"AO3, Wattpad, Royal Road, Webtoon, Tapas, itch.io, a blog or any website",tab:"stories",tall:1},
+  tool:{n:"Tool",d:"An app, plugin, mod or utility you made",hosts:"GitHub, GitHub Pages, itch.io",tab:"tools"}
 };
 let draft=null;
 function openAddMedia(){
@@ -3129,6 +3181,10 @@ function openForm(type,ex){
     +`<div class="field"><label for="f-stype">What is it?</label><select id="f-stype">${Object.entries(MTYPES).map(([k,n])=>`<option value="${k}">${n}</option>`).join("")}</select><div class="hint">Picked for you from the link. Change it if it's wrong, for example a Spotify "album" that's really a single or an EP.</div></div>`
     +field("f-cover","Cover image",1,"https://i.ibb.co/….png","A square picture looks best, like album art. Leave it empty to use the artwork from SoundCloud or Spotify. Supported: "+IMG_SITE_NAMES);
   if(type==="video") f=field("f-link","Video link",0,"https://www.youtube.com/watch?v=…","YouTube (videos or playlists), Vimeo or Twitch (past broadcasts and clips)");
+  if(type==="tool") f=field("f-link","Tool link",0,"https://you.github.io/your-tool","GitHub (a repo or its releases), GitHub Pages or itch.io. GitHub Pages links get an “Open tool” button.")
+    +field("f-src","Source code",1,"https://github.com/you/your-tool","A GitHub repo. Adds a “View source” button. Not needed if the tool link already is the repo.")
+    +`<div class="field"><label>Works on</label><div class="os-pick" id="f-os">${TOOL_OS.map(([k,n])=>`<label><input type="checkbox" value="${k}"><span>${n}</span></label>`).join("")}</div></div>`
+    +field("f-cover","Cover image",1,"https://i.ibb.co/….png","A screenshot works great. Without one, GitHub repos get a repo card. Supported: "+IMG_SITE_NAMES);
   if(type==="story") f=field("f-link","Link to your story",0,"https://www.royalroad.com/fiction/…","Where people read it: AO3, Wattpad, Royal Road, Webtoon, Tapas, itch.io, your blog…")
     +`<div class="field"><label for="f-stype">What is it?</label><select id="f-stype">${Object.entries(STYPES).map(([k,n])=>`<option value="${k}">${n}</option>`).join("")}</select></div>`
     +`<div class="field"><label for="f-status">Status <i>(optional)</i></label><select id="f-status"><option value="">Don't show</option>${Object.entries(SSTATUS).map(([k,n])=>`<option value="${k}">${n}</option>`).join("")}</select></div>`
@@ -3143,11 +3199,15 @@ function openForm(type,ex){
         <div class="field"><label for="f-title">Title</label><input id="f-title" placeholder="What is it called?" autocomplete="off"></div>
         ${tagPickerHtml(T.tab)}
         ${f}
-        ${type==="music"?"":`<div class="field"><label for="f-desc">Description <i>(optional)</i></label><textarea id="f-desc" maxlength="1000" rows="4" placeholder="${{game:"What's the game about? Controls, platforms, credits…",video:"What's the video about?",art:"Tell people about this piece: tools, process, the story behind it…",story:"The blurb: what's it about? Add content warnings here too."}[type]}"></textarea><div class="hint">Shown when people open it.</div></div>`}
+        ${type==="music"?"":`<div class="field"><label for="f-desc">Description <i>(optional)</i></label><textarea id="f-desc" maxlength="1000" rows="4" placeholder="${{tool:"What does it do? How do you use it?",game:"What's the game about? Controls, platforms, credits…",video:"What's the video about?",art:"Tell people about this piece: tools, process, the story behind it…",story:"The blurb: what's it about? Add content warnings here too."}[type]}"></textarea><div class="hint">Shown when people open it.</div></div>`}
         ${type!=="story"?creditsFieldHtml():""}
+        <label class="opt" style="align-items:center"><input type="checkbox" id="f-fb-on"><div><b>🙋 Ask for feedback</b><span>You can mark up to 3 comments as helpful. They get +15 XP and ⚡10.</span></div></label>
+        <div class="field" id="f-fb-wrap" hidden><label for="f-fb">What do you want feedback on?</label><input id="f-fb" maxlength="200" placeholder="e.g. Is the first level too hard?" autocomplete="off"></div>
+        <div class="field"><label for="f-about">About this upload <i>(optional)</i></label><input id="f-about" maxlength="200" placeholder="e.g. I'm the lead artist, this is my team's game" autocomplete="off">
+          <input id="f-about-l" maxlength="300" placeholder="Official page, like a store page (https://…)" autocomplete="off" style="margin-top:6px"><div class="hint" id="f-about-l-msg">For posting on your team's or someone else's behalf. It's shown as your own words. If it's reported as not your content, it's hidden until staff check it.</div></div>
         ${!ex?commShareFieldHtml():""}
         <div class="field"><label for="f-ai">Made with AI?</label>
-          <select id="f-ai"><option value="">No AI used</option><option value="assisted">AI-assisted: I made it, AI helped somewhere</option><option value="generated">AI-made: mostly or fully generated</option></select></div>
+          <select id="f-ai"><option value="">No AI used</option><option value="assisted">AI-assisted: I made it, AI helped somewhere</option><option value="generated">AI-made: mostly or fully generated</option></select><div class="hint">Only label AI in what people see, hear or read: art, music, voices, writing. AI help with code or tools doesn't need a label.</div></div>
         <div class="field" id="f-ainote-wrap" hidden><label for="f-ainote">What was made with AI?</label><textarea id="f-ainote" placeholder="e.g. Music is mine, cover art made with AI"></textarea></div>
         ${ex?`<div class="field"><label for="f-update">What's new? <i>(optional)</i></label><textarea id="f-update" placeholder="e.g. Version 1.2 is out: new chapter, better controls"></textarea></div>
         <label class="opt" style="align-items:center"><input type="checkbox" id="f-share"><div><b>Share this update in the feed</b><span>Your followers see it in their Following feed</span></div></label>`:""}
@@ -3161,7 +3221,9 @@ function openForm(type,ex){
   if($("#amback")) $("#amback").onclick=openAddMedia; $("#amcancel2").onclick=closeModal;
   if(ex){ const set=(id,v)=>{const el=$("#"+id); if(el&&v) el.value=v;};
     set("f-title",ex.title); set("f-ai",ex.ai?ex.ai.lvl:""); set("f-ainote",ex.ai?ex.ai.note:"");
-    const r=ex.raw||{}; set("f-link",r.link); set("f-trailer",r.trailer); set("f-cover",r.cover); set("f-stype",r.stype==="lightnovel"?"novel":r.stype); set("f-status",r.status); set("f-desc",typeof r.desc==="string"?r.desc:""); }
+    const r=ex.raw||{}; set("f-link",r.link); set("f-trailer",r.trailer); set("f-cover",r.cover); set("f-stype",r.stype==="lightnovel"?"novel":r.stype); set("f-status",r.status); set("f-desc",typeof r.desc==="string"?r.desc:"");
+    if(type==="tool"){ set("f-src",r.src); (Array.isArray(r.os)?r.os:[]).forEach(o=>{ const b=document.querySelector(`#f-os input[value="${o}"]`); if(b) b.checked=true; }); }
+    if(ex.fb){ $("#f-fb-on").checked=true; set("f-fb",ex.fb); } if(ex.about){ set("f-about",ex.about.n); set("f-about-l",ex.about.l); } }
   draft={type}; draftCredits=ex?(CREDITS[ex.id]||[]).map(c=>({...c})):[]; drawCreditList();
   const form=$("#amform");
   if(type==="music"){ const sel=$("#f-stype"); if(ex&&ex.raw&&MTYPES[ex.raw.stype]) sel.dataset.touched="1"; ["input","change"].forEach(ev=>sel.addEventListener(ev,()=>sel.dataset.touched="1")); }
@@ -3175,9 +3237,15 @@ function updateDraft(type){
   const T=TYPES[type], v=id=>($("#"+id)||{}).value?.trim()||"";
   const title=v("f-title"), aiLvl=v("f-ai"), aiNote=v("f-ainote");
   $("#f-ainote-wrap").hidden=!aiLvl;
+  const fbOn=!!($("#f-fb-on")||{}).checked; if($("#f-fb-wrap")) $("#f-fb-wrap").hidden=!fbOn;
+  const abL=v("f-about-l"); let abBad=false; if(abL){ try{ const u=new URL(abL); abBad=u.protocol!=="https:"; }catch(_){ abBad=true; } }
+  if($("#f-about-l")) setMsg("f-about-l",abBad?"err":abL?"ok":"",abBad?"The link must start with https://":"✓ Shown as "+esc(hostOf(abL)));
   let ok=!!title, it={tab:T.tab,title:title||"Untitled",h:[(title.length*37)%360,(title.length*53+180)%360],sq:T.sq,ai:aiLvl?{lvl:aiLvl,note:aiNote||"…"}:null};
   if(aiLvl&&!aiNote) ok=false;
+  if(fbOn&&!v("f-fb")) ok=false; if(abBad) ok=false;
+  it.about=cleanAbout({n:v("f-about"),l:abL});
   if(type==="story") return updateStoryDraft(it,ok,v);
+  if(type==="tool") return updateToolDraft(it,ok,v);
   const link=v("f-link"), pl=link?parseLink(link):null;
   const wantKind={game:["game"],music:["audio","playlist"],video:["video","playlist"],art:["post","game"]}[type];
   if(link){ if(!pl||!wantKind.includes(pl.kind)){ setMsg("f-link","err",`That link isn't from a supported site. Use ${T.hosts.replace("Image links, plus posts on ","")}.`); if(type!=="art"||link) ok=false; }
@@ -3215,6 +3283,27 @@ function updateDraft(type){
   return ok?it:null;
 }
 
+const toolOsPicked=()=>[...document.querySelectorAll("#f-os input:checked")].map(b=>b.value);
+function updateToolDraft(it,ok,v){
+  const link=v("f-link"), pl=link?toolLink(link):null;
+  if(link){ if(!pl) { setMsg("f-link","err","Use a GitHub, GitHub Pages or itch.io link."); ok=false; }
+    else { setMsg("f-link","ok",pl.plat==="ghpages"?"✓ GitHub Pages link: gets an “Open tool” button":pl.plat==="github"?"✓ GitHub repo: gets a “View on GitHub” button":"✓ itch.io link"); Object.assign(it,pl); delete it.kind; } }
+  else { setMsg("f-link"); ok=false; }
+  const sr=v("f-src"), sp=sr?parseLink(sr):null;
+  if(sr){ if(!sp||sp.plat!=="github"||!sp.repo){ setMsg("f-src","err","That isn't a GitHub repo link, like https://github.com/you/your-tool"); ok=false; } else { setMsg("f-src","ok","✓ GitHub repo: gets a “View source” button"); it.repo=it.repo||sp.repo; it.srcUrl=sp.url; } }
+  else setMsg("f-src");
+  if(it.plat==="github") it.srcUrl=it.url;
+  it.tool=1; it.os=toolOsPicked(); if(it.plat==="ghpages"&&!it.os.includes("web")){ it.os.unshift("web"); const b=document.querySelector('#f-os input[value="web"]'); if(b) b.checked=true; }
+  it.desc=v("f-desc");
+  const cv=v("f-cover"), cp=cv?parseLink(cv):null;
+  if(cv){ if(!cp||cp.kind!=="image"){ setMsg("f-cover","err","That image site isn't supported. Use one of: "+IMG_SITE_NAMES+"."); ok=false; } else { setMsg("f-cover","ok","✓ Approved image host"); it.img=cp.img; } } else setMsg("f-cover");
+  if(!it.plat) it.plat="github";
+  it.meta=`Tool on ${PLAT[it.plat].n}`;
+  $("#am-preview").innerHTML=`<article class="card">${thumbHtml({...it,id:"draft"})}<div class="card-body"><h3>${esc(it.title)}</h3><div class="meta">${esc(it.meta)}</div>${labelsHtml(it)}</div></article>`;
+  $("#am-source").innerHTML="The tool stays where you put it. Power Creep only shows the card and links to it.";
+  $("#am-submit").disabled=!ok;
+  return ok?it:null;
+}
 function updateStoryDraft(it,ok,v){
   const link=v("f-link"), sl=link?storyLink(link):null;
   if(link){ if(!sl){ setMsg("f-link","err","That doesn't look like a web link. It should start with https://"); ok=false; } else { setMsg("f-link","ok",`✓ ${sl.plat==="web"?sl.site:PLAT[sl.plat].n} link`); Object.assign(it,sl); } }
@@ -3341,7 +3430,7 @@ const trashSvg=`<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l
 const fs={ftab:"following",ftabPicked:false,following:new Set(),interest:{},affinity:{},open:new Set(),tag:null,fyOrder:[],stale:false,loading:true};
 // Remember which feed tab you picked last time (only on this browser)
 try{ const t=localStorage.getItem("pc-ftab"); if(t==="foryou"||t==="following"){ fs.ftab=t; fs.ftabPicked=true; } }catch(e){}
-const tagsOf=p=>p.tags||(p.tags=[...new Set(((p.text||"").match(/#(\w{1,30})/g)||[]).map(x=>x.slice(1).toLowerCase()))].concat(p.kind?[{games:"gamedev",music:"music",videos:"video",art:"art",stories:"stories"}[(mediaById(p.itemId)||{}).tab]||"media"]:[]));
+const tagsOf=p=>p.tags||(p.tags=[...new Set(((p.text||"").match(/#(\w{1,30})/g)||[]).map(x=>x.slice(1).toLowerCase()))].concat(p.kind?[{games:"gamedev",music:"music",videos:"video",art:"art",stories:"stories",tools:"tools"}[(mediaById(p.itemId)||{}).tab]||"media"]:[]));
 const timeAgo=t=>{const m=Math.max(1,Math.round((Date.now()-t)/60000));return m<60?m+"m":m<1440?Math.round(m/60)+"h":Math.round(m/1440)+"d";};
 function avHtml(key){const u=U(key);return frameWrap(u.look,`<span class="mini-av" style="${grad(u.h)}">${avatarInner(u.avatar,u.name)}</span>`);}
 
@@ -3434,10 +3523,12 @@ function quoteHtml(p){
 const repostBtn=(k,id,n)=>{ const on=!!MYREPOSTS[k+":"+id]; return `<button class="icon-btn ${on?"reposted":""}" data-repost="${k}:${id}" aria-pressed="${on}" aria-label="${on?"Undo repost":"Repost"}" title="${on?"Undo repost":"Repost"}">${rpSvg}<span class="n">${n||0}</span></button>`; };
 const isSaved=(k,id)=>SAVED.some(x=>x.k===k&&x.id===id);
 const saveBtn=(k,id)=>{ const on=isSaved(k,id); return `<button class="icon-btn ${on?"saved":""}" data-save="${k}:${id}" aria-pressed="${on}" aria-label="${on?"Remove from saved":"Save for later"}" title="${on?"Saved":"Save for later"}">${bmSvg}</button>`; };
+const fbBox=q=>q?`<div class="fb-box"><span class="fb-h">🙋 Feedback</span><div>${esc(q)}</div></div>`:"";
+const postFb=p=>p.feedback||(p.kind&&p.itemId&&mediaById(p.itemId)?mediaById(p.itemId).fb:null);
 function mediaPostHtml(it){ const k=keyOf(it.owner), u=U(k);
   return `<article class="post"><button class="p-av-btn" data-user="${esc(k)}" aria-label="${esc(u.name)}" style="border:0;background:none;padding:0;align-self:flex-start">${avHtml(k)}</button><div class="p-body">
     <div class="p-head"><button class="p-name" data-user="${esc(k)}">${nameHtml(k)}</button>${lvChip(k)}${staffTag(k)}<span class="handle">${esc(u.handle)}</span></div>
-    ${embedHtml(it,"m"+it.id,true)}
+    ${embedHtml(it,"m"+it.id,true)}${fbBox(it.fb)}
     <div class="p-actions"><button class="icon-btn ${it.liked?"liked":""}" data-mlike="${it.id}" aria-pressed="${!!it.liked}" aria-label="Like">${heartSvg}<span class="n">${it.likes||0}</span></button>
       <button class="icon-btn" data-mopen="${it.id}" aria-label="Comments">${cmtSvg}<span class="n">${it.cc||0}</span></button>${repostBtn("m",it.id,it.reposts)}${saveBtn("m",it.id)}</div></div></article>`; }
 function postHtml(p,ctx){
@@ -3451,13 +3542,13 @@ function postHtml(p,ctx){
   const u=U(p.u), liked=!!p.liked, open=fs.open.has(p.id)||ctx==="pg", mine=p.u==="me", pre=ctx?ctx+"-":"";
   const it=p.kind?mediaById(p.itemId):null;
   let body="";
-  if(p.kind==="media") body=`<div class="activity">added a new ${{games:"game",music:"track",videos:"video",art:"artwork",stories:"story"}[it.tab]} to their profile</div>`;
+  if(p.kind==="media") body=`<div class="activity">added a new ${{games:"game",music:"track",videos:"video",art:"artwork",stories:"story",tools:"tool"}[it.tab]} to their profile</div>`;
   if(p.kind==="update") body=`<div class="activity">updated <b>${esc(it.title)}</b></div>${p.text?`<div class="p-note">${linkify(p.text)}</div>`:""}`;
   if(!p.kind&&p.text) body=`<p class="p-text">${linkify(p.text,true)}</p>`;
   if(p.art&&ctx!=="pg") body+=artCardHtml(p);
   if(p.poll) body+=pollHtml(p);
   if(!p.kind&&(p.refPost||p.refMedia)) body+=quoteHtml(p);
-  const ai="", aiChip=p.ai?`<button class="ai-chip" data-ainote="${esc((p.ai.lvl==="generated"?"AI-made":"AI-assisted")+(p.ai.note?": "+p.ai.note:""))}" title="${esc((p.ai.lvl==="generated"?"AI-made":"AI-assisted")+(p.ai.note?": "+p.ai.note:""))}">${aiShort(p.ai)}</button>`:"";
+  const ai="", aiChip=p.ai?`<button class="${aiCls(p.ai)}" aria-label="${esc((p.ai.lvl==="generated"?"AI-made":"AI-assisted")+(p.ai.note?": "+p.ai.note:""))}" data-ainote="${esc((p.ai.lvl==="generated"?"AI-made":"AI-assisted")+(p.ai.note?": "+p.ai.note:""))}" title="${esc((p.ai.lvl==="generated"?"AI-made":"AI-assisted")+(p.ai.note?": "+p.ai.note:""))}">${aiShort(p.ai)}</button>`:"";
   const imgs=p.images.length?`<div class="p-imgs n${p.images.length}">${p.images.map((im,i)=>`<button data-pimg="${p.id}:${i}" aria-label="View image ${i+1}"><img src="${esc(im.img)}" alt="" loading="lazy" onerror="this.remove()"></button>`).join("")}</div>`:"";
   const emb=p.kind?embedHtml(it,p.id,true):(p.art||p.refPost||p.refMedia)?"":(embedFor(p)?embedHtml(embedFor(p),p.id):"");
   const reason=!ctx&&fs.ftab==="foryou"&&fs.reasons&&fs.reasons[p.id]&&!mine?`<span class="reason">${esc(fs.reasons[p.id])}</span>`:"";
@@ -3469,7 +3560,7 @@ function postHtml(p,ctx){
     <button class="p-av-btn" data-user="${esc(p.u)}" aria-label="${esc(u.name)}" style="border:0;background:none;padding:0;align-self:flex-start">${avHtml(p.u)}</button>
     <div class="p-body">${ctx==="cm"&&p.cpin?`<div class="cm-pin">📌 Pinned by the moderators</div>`:""}
       <div class="p-head"><button class="p-name" data-user="${esc(p.u)}">${nameHtml(p.u)}</button>${lvChip(p.u)}${staffTag(p.u)}<span class="handle">${esc(u.handle)} · <a class="p-time" href="#p/${p.id}" title="Open this post">${timeAgo(p.t)}</a></span>${commLabel(p,ctx)}${ctx==="pf"&&U(p.u).pinned===p.id?`<span class="pin-tag">📌 Pinned</span>`:""}${aiChip}${p.hidden?'<span class="tag red">Hidden by staff</span>':""}${followBtn}${reason}</div>
-      ${body}${ai}${imgs}${emb}
+      ${body}${ai}${imgs}${emb}${fbBox(postFb(p))}
       ${stickerShelf(p)}<div class="p-actions">
         <button class="icon-btn ${liked?"liked":""}" data-like="${p.id}" aria-pressed="${liked}" aria-label="Like">${heartSvg}<span class="n">${p.likes}</span></button>
         <button class="icon-btn" data-cmt="${p.id}" aria-expanded="${open}" aria-label="Comments">${cmtSvg}<span class="n">${p.cc}</span></button>
@@ -3479,6 +3570,19 @@ function postHtml(p,ctx){
     </div>
   </article>`;
 }
+// 🙋 Feedback tab: newest posts and uploads asking for feedback
+const FB={loaded:0,loading:false,posts:[],media:[]};
+async function loadFbFeed(){ if(FB.loading) return; FB.loading=true;
+  try{ const [ps,ms]=await Promise.all([loadPosts("feedback=not.is.null&order=created_at.desc&limit=40"),api.get("media?select=*&data->>fb=not.is.null&hidden=is.false&order=created_at.desc&limit=40")]);
+    await ensureUsers(ms.map(m=>m.owner)); FB.posts=ps.map(p=>p.id); FB.media=ms.map(itemFromRow).filter(Boolean).map(i=>i.id); await loadCredits(FB.media); FB.loaded=Date.now(); }
+  catch(err){ fail(err); } FB.loaded=FB.loaded||Date.now(); FB.loading=false; if(fs.ftab==="feedback") renderFeed(); }
+function renderFbFeed(){
+  $("#feed-top").innerHTML=`<div class="tagbar">🙋 People asking for feedback. Helpful comments earn +15 XP and ⚡10.</div>`;
+  if(!FB.loaded||Date.now()-FB.loaded>120000){ if(!FB.loaded) $("#feed-list").innerHTML=`<div class="feed-empty">Loading…</div>`; loadFbFeed(); if(!FB.loaded){ renderFeedSide(); return; } }
+  const list=[...FB.posts.map(id=>posts.find(p=>p.id===id)).filter(p=>p&&postVisible(p)&&p.feedback).map(p=>({t:p.t,h:()=>postHtml(p)})),
+    ...FB.media.map(mediaById).filter(it=>it&&it.fb&&visible(it)&&!hiddenId(it.owner)).map(it=>({t:Date.parse(it.created)||0,h:()=>mediaPostHtml(it)}))].sort((a,b)=>b.t-a.t);
+  $("#feed-list").innerHTML=list.length?list.map(x=>x.h()).join(""):`<div class="feed-empty"><h3 style="color:var(--ink);font-size:17px">Nobody is asking for feedback right now</h3><p>Turn on 🙋 Feedback when you post or upload, and it shows up here.</p></div>`;
+  fillScThumbs(); renderFeedSide(); }
 function refreshPosts(){ if(state.modalPost) renderPostModal(); renderFeed(); if(!$("#view-community").hidden) renderCommunity(); if(!$("#view-profile").hidden){ renderTabs(); if(["feed","liked","none","articles","saved"].includes(state.tab)) renderGrid(); } }
 const focusCmt=id=>{const el=[...document.querySelectorAll(`[data-cform="${id}"] input`)].find(x=>x.offsetParent); if(el) el.focus();};
 function renderFeed(){
@@ -3488,6 +3592,7 @@ function renderFeed(){
   if(fs.loading){ $("#feed-list").innerHTML=`<div class="feed-empty">Loading…</div>`; return; }
   // Following is the default, but someone who doesn't follow anyone yet starts on For you
   if(!fs.ftabPicked&&fs.ftab==="following"&&!fs.following.size&&!MYCOMMS.size){ fs.ftab="foryou"; document.querySelectorAll("[data-ftab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.ftab===fs.ftab)); }
+  if(fs.ftab==="feedback") return renderFbFeed();
   let list;
   if(fs.ftab==="foryou"){ list=fs.fyOrder.map(id=>posts.find(p=>p.id===id)).filter(Boolean); }
   else list=posts.filter(p=>p.u==="me"||fs.following.has(p.u)||(p.comm&&MYCOMMS.has(p.comm)&&!p.crem)).sort((a,b)=>b.t-a.t).slice(0,150);
@@ -3513,11 +3618,7 @@ function renderFeedSide(){
     <div class="side-card"><h3>Who to follow</h3>
       ${sugg.length?sugg.map(k=>`<div class="who"><button style="border:0;background:none;padding:0" data-user="${esc(k)}" aria-label="${esc(U(k).name)}">${avHtml(k)}</button><div class="t"><button data-user="${esc(k)}">${esc(U(k).name)}</button><span>${esc(U(k).handle)}</span></div><button class="btn sm" data-follow="${esc(k)}">Follow</button></div>`).join(""):`<p class="side-note" style="margin:0">You're following everyone so far. Invite some friends!</p>`}
     </div>
-    ${topWeekHtml()}<div class="side-card"><h3>Trending hashtags</h3>${trend.length?`<div class="trend">${trend.map(([t,n],i)=>`<button data-tagf="${esc(t)}"><span class="tr-n">${i+1}</span><b>#${esc(t)}</b><span class="meta">${Math.round(n)} post${Math.round(n)===1?"":"s"}</span></button>`).join("")}</div>`:`<p class="side-note" style="margin:0">Hashtags people use in their posts this week show up here.</p>`}</div>
-    <div class="side-card"><h3>AI content</h3>
-      <div class="seg" role="group" aria-label="AI content filter">
-        ${[["all","Show all"],["nogen","No AI-made"],["none","No AI"]].map(([k,n])=>`<button data-f="${k}" aria-pressed="${state.filter===k}">${n}</button>`).join("")}
-      </div><p class="side-note">Applies to the feed and every profile.</p></div>`;
+    ${topWeekHtml()}<div class="side-card"><h3>Trending hashtags</h3>${trend.length?`<div class="trend">${trend.map(([t,n],i)=>`<button data-tagf="${esc(t)}"><span class="tr-n">${i+1}</span><b>#${esc(t)}</b><span class="meta">${Math.round(n)} post${Math.round(n)===1?"":"s"}</span></button>`).join("")}</div>`:`<p class="side-note" style="margin:0">Hashtags people use in their posts this week show up here.</p>`}</div>`;
 }
 
 function readComposer(){
@@ -3546,10 +3647,12 @@ async function postFromComposer(e){
   e.preventDefault(); if(ART.mode==="article") return; const p=readComposer(); if(!p) return;
   $("#c-post").disabled=true;
   try{
-    const row=await api.insert("posts",{text:p.text,images:p.images,ai:p.ai,...(p.newPoll?{poll:p.newPoll}:{}),...(COMPOSE_COMM.c?{community_id:COMPOSE_COMM.c,channel_id:COMPOSE_COMM.ch}:{})});
+    const fbq=!$("#c-fb-wrap").hidden&&$("#c-fb").value.trim()?$("#c-fb").value.trim().slice(0,200):null;
+    const row=await api.insert("posts",{text:p.text,images:p.images,ai:p.ai,...(fbq?{feedback:fbq}:{}),...(p.newPoll?{poll:p.newPoll}:{}),...(COMPOSE_COMM.c?{community_id:COMPOSE_COMM.c,channel_id:COMPOSE_COMM.ch}:{})});
     COMPOSE_COMM={c:null,ch:null}; drawCommChip(); $("#c-comm-pick").hidden=true; $("#c-comm-btn").classList.remove("on");
     const np=postFromRow(row); fs.fyOrder.unshift(np.id);
     ["#c-text","#c-images","#c-ainote","#c-po1","#c-po2","#c-po3","#c-po4"].forEach(s=>$(s).value=""); $("#c-poll-wrap").hidden=true; $("#c-poll-btn").setAttribute("aria-expanded","false"); clearRich(); $("#c-ai").value=""; $("#c-images-wrap").hidden=true; $("#c-ai-wrap").hidden=true; $("#c-ai-btn").setAttribute("aria-expanded","false");
+    $("#c-fb").value=""; $("#c-fb-wrap").hidden=true; $("#c-fb-btn").setAttribute("aria-expanded","false"); $("#c-fb-btn").classList.remove("on");
     readComposer(); refreshPosts(); toast("Posted."); if(document.querySelector("#modal-root #composer")) closeModal();
   }catch(err){ fail(err); readComposer(); }
 }
@@ -3591,7 +3694,7 @@ async function openUser(key){
     $("#u-stats").innerHTML=`<span><b>${fmt(np)}</b> post${np===1?"":"s"}</span><button class="fl-link" data-flist="followers:${esc(key)}"><b>${fmt(fl)}</b> follower${fl===1?"":"s"}</button><button class="fl-link" data-flist="following:${esc(key)}"><b>${fmt(fg)}</b> following</button>`;
     const c={}; media.forEach(m=>c[m.tab]=(c[m.tab]||0)+1);
     c.articles=await api.count("posts?select=id&kind=eq.article&author=eq."+id).catch(()=>0); if(!$("#u-stats")) return;
-    const kinds=[["articles","📰","article","articles"],["games","🎮","game","games"],["music","🎵","track","tracks"],["videos","🎬","video","videos"],["art","🎨","artwork","artworks"],["stories","📚","story","stories"]].filter(k=>c[k[0]]);
+    const kinds=[["articles","📰","article","articles"],["games","🎮","game","games"],["music","🎵","track","tracks"],["videos","🎬","video","videos"],["art","🎨","artwork","artworks"],["stories","📚","story","stories"],["tools","🛠️","tool","tools"]].filter(k=>c[k[0]]);
     $("#uc-media").innerHTML=kinds.map(([t,ic,one,many])=>`<button class="uc-chip" data-utab="${t}" data-uname="${esc(u.username)}"><span aria-hidden="true">${ic}</span><b>${c[t]}</b> ${c[t]===1?one:many}</button>`).join("");
     BADGES[key]=badges;
     $("#uc-badges").innerHTML=badges.map(b=>{ const it=LV.items.find(i=>i.id===b); return it?`<span class="bdg" title="${esc(it.name)} badge">${badgeSvg(b)}${esc(it.name)}</span>`:""; }).join("");
@@ -3622,13 +3725,13 @@ async function openComments(p){
   if(fs.open.has(p.id)){ fs.open.delete(p.id); refreshPosts(); return; }
   fs.open.add(p.id); refreshPosts(); focusCmt(p.id);
   try{ const [rows,qs]=await Promise.all([api.get("comments?select=*&order=created_at.asc&limit=200&post_id=eq."+p.id),loadQuotes("ref_post",p.id)]); await ensureUsers(rows.map(r=>r.author)); p.quotes=qs;
-    p.comments=rows.map(r=>({id:r.id,u:keyOf(r.author),text:r.text||"",gif:cleanGif(r.gif),parent:r.parent_id||null,likes:r.like_count||0,t:Date.parse(r.created_at)})); p.cc=Math.max(p.cc,p.comments.length); refreshPosts(); focusCmt(p.id); }
+    p.comments=rows.map(r=>({id:r.id,u:keyOf(r.author),text:r.text||"",gif:cleanGif(r.gif),parent:r.parent_id||null,likes:r.like_count||0,helpful:!!r.helpful,t:Date.parse(r.created_at)})); p.cc=Math.max(p.cc,p.comments.length); refreshPosts(); focusCmt(p.id); }
   catch(err){ p.comments=[]; refreshPosts(); fail(err); }
 }
 document.addEventListener("click",async e=>{
   const t=e.target.closest("button,a"); if(!t) return;
   const P=id=>posts.find(p=>p.id===id);
-  if(t.dataset.ftab){ fs.ftab=t.dataset.ftab; fs.ftabPicked=true; try{ localStorage.setItem("pc-ftab",fs.ftab); }catch(e){} if(fs.ftab==="foryou") computeFY(); renderFeed(); updateNewPill(); }
+  if(t.dataset.ftab){ fs.ftab=t.dataset.ftab; fs.ftabPicked=true; try{ localStorage.setItem("pc-ftab",fs.ftab); }catch(e){} if(fs.ftab==="foryou") computeFY(); if(fs.ftab==="feedback") FB.loaded=0; renderFeed(); updateNewPill(); }
   else if(t.dataset.user){ openUser(t.dataset.user); }
   else if(t.dataset.follow){ toggleFollow(t.dataset.follow); }
   else if(t.dataset.like){ toggleLike(P(t.dataset.like)); }
@@ -3648,6 +3751,8 @@ document.addEventListener("click",async e=>{
   else if(t.id==="fy-refresh"){ computeFY(); renderFeed(); window.scrollTo({top:0,behavior:"smooth"}); }
   else if(t.id==="fy-reset"){ fs.interest={}; fs.affinity={}; computeFY(); renderFeed(); toast("For you was reset. It now shows popular and new posts."); }
   else if(t.dataset.ainote){ toast(t.dataset.ainote); }
+  else if(t.dataset.info){ openInfoPop(t); }
+  else if(t.id==="c-fb-btn"){ const w=$("#c-fb-wrap"); w.hidden=!w.hidden; t.setAttribute("aria-expanded",String(!w.hidden)); t.classList.toggle("on",!w.hidden); if(!w.hidden) $("#c-fb").focus(); else $("#c-fb").value=""; readComposer(); }
   else if(t.id==="c-ai-btn"){ const w=$("#c-ai-wrap"); w.hidden=!w.hidden; t.setAttribute("aria-expanded",String(!w.hidden)); if(!w.hidden) $("#c-ai").focus(); }
   else if(t.id==="c-poll-btn"||t.id==="c-poll-x"){ const w=$("#c-poll-wrap"); w.hidden=t.id==="c-poll-x"?true:!w.hidden; $("#c-poll-btn").setAttribute("aria-expanded",String(!w.hidden)); readComposer(); if(!w.hidden) $("#c-po1").focus(); }
   else if(t.id==="c-add-img"){ const w=$("#c-images-wrap"); w.hidden=!w.hidden; if(!w.hidden) $("#c-images").focus(); }
@@ -3663,7 +3768,7 @@ document.addEventListener("submit",async e=>{
   const p=posts.find(x=>x.id===f.dataset.cform), inp=f.querySelector("input"), v=inp.value.trim(), gif=GIFP[inp.id]||null; if(!v&&!gif) return;
   inp.disabled=true;
   const rt=REPLYTO[p.id];
-  try{ const r=await api.insert("comments",{post_id:p.id,text:v,...(gif?{gif}:{}),...(rt?{parent_id:rt.top}:{})}); delete GIFP[inp.id]; delete REPLYTO[p.id]; (p.comments=p.comments||[]).push({id:r.id,u:"me",text:r.text||"",gif:cleanGif(r.gif),parent:r.parent_id||null,likes:r.like_count||0,t:Date.parse(r.created_at)}); p.cc++;
+  try{ const r=await api.insert("comments",{post_id:p.id,text:v,...(gif?{gif}:{}),...(rt?{parent_id:rt.top}:{})}); delete GIFP[inp.id]; delete REPLYTO[p.id]; (p.comments=p.comments||[]).push({id:r.id,u:"me",text:r.text||"",gif:cleanGif(r.gif),parent:r.parent_id||null,likes:r.like_count||0,helpful:!!r.helpful,t:Date.parse(r.created_at)}); p.cc++;
     if(p.u!=="me") bump(p,3); refreshPosts(); focusCmt(p.id); }
   catch(err){ inp.disabled=false; fail(err); }
 });
@@ -3673,7 +3778,7 @@ async function saveMedia(type,ex){
   const T=TYPES[type], it=updateDraft(type); if(!it) return;
   const v=id=>($("#"+id)||{}).value?.trim()||"";
   if(!draftTags.length){ toast("Pick at least one hashtag so people can find it."); $("#tag-pick")?.scrollIntoView({block:"center"}); return; }
-  const row={tab:T.tab,title:it.title,data:{link:v("f-link"),trailer:v("f-trailer"),cover:v("f-cover"),...(type==="music"?{stype:v("f-stype")||"single"}:{}),...(type==="story"?{stype:v("f-stype")||"other",...(v("f-status")?{status:v("f-status")}:{})}:{}),...(v("f-desc")?{desc:v("f-desc").slice(0,1000)}:{})},ai:it.ai,tags:draftTags.slice(0,5)};
+  const row={tab:T.tab,title:it.title,data:{link:v("f-link"),trailer:v("f-trailer"),cover:v("f-cover"),...(type==="music"?{stype:v("f-stype")||"single"}:{}),...(type==="tool"?{...(v("f-src")?{src:v("f-src")}:{}),os:it.os||[]}:{}),...(type==="story"?{stype:v("f-stype")||"other",...(v("f-status")?{status:v("f-status")}:{})}:{}),...(v("f-desc")?{desc:v("f-desc").slice(0,1000)}:{}),...($("#f-fb-on").checked&&v("f-fb")?{fb:v("f-fb").slice(0,200)}:{}),...(it.about?{about:{n:it.about.n,...(it.about.l?{l:it.about.l}:{})}}:{})},ai:it.ai,tags:draftTags.slice(0,5)};
   $("#am-submit").disabled=true;
   try{
     if(ex){
@@ -3764,6 +3869,9 @@ function openSettings(){
           <div class="field"><label>Preview</label><div class="links" id="ps-prev" style="margin-top:0"></div></div>
           <div class="field"><label for="ps-gb">Who can write in your guestbook</label>
             <select id="ps-gb"><option value="everyone">Everyone</option><option value="following">Only people I follow</option><option value="off">Nobody (close it)</option></select></div>
+          <div class="field"><label>AI content</label>
+            <div class="seg" role="group" aria-label="AI content filter">${[["all","Show all"],["nogen","No AI-made"],["none","No AI"]].map(([k,n])=>`<button type="button" data-f="${k}" aria-pressed="${state.filter===k}">${n}</button>`).join("")}</div>
+            <div class="hint">Saved right away. Applies to the feed, browse pages, search and every profile.</div></div>
           ${passwordHtml()}
           ${safetyHtml()}
           <div class="field data-box"><label>Your data</label>
@@ -3952,6 +4060,7 @@ async function openNotifs(){
         if(n.kind==="community_no") return `<a class="np-item ${x.read?"":"unread"}" href="#communities">${avHtml(k)}<div class="np-t"><div>Your community suggestion wasn't approved this time${n.note?`: <b>${esc(n.note)}</b>`:""}.</div><span>${timeAgo(x.t)} ago</span></div></a>`;
         if(n.kind==="goal") return `<a class="np-item ${x.read?"":"unread"}" href="#feed"><span class="np-ico">🎉</span><div class="np-t"><div>The community goal was reached! You helped, so you got <b>⚡ ${fmtN(n.amount||0)} Volts</b>${n.note?`: ${esc(String(n.note))}`:""}</div><span>${timeAgo(x.t)} ago</span></div></a>`;
         if(n.kind==="challenge") return `<a class="np-item ${x.read?"":"unread"}" href="#challenges"><span class="np-ico">${placeIcon(n.level)||"🏆"}</span><div class="np-t"><div>You placed <b>${["","1st","2nd","3rd"][n.level]||""}</b> in ${esc(String(n.note||"the challenge"))}! You got <b>⚡ ${fmtN(n.amount||0)} Volts</b>${n.level===1?" and the Challenge Winner badge":""}.</div><span>${timeAgo(x.t)} ago</span></div></a>`;
+        if(n.kind==="helpful"){ const c=cm.find(c=>c.id===n.comment_id); return `<button class="np-item ${x.read?"":"unread"}" ${n.media_id?`data-mopen="${n.media_id}"`:`data-npost="${n.post_id}"`}>${avHtml(k)}<div class="np-t"><div>🙋 ${who} marked your feedback as helpful${c&&c.text?`: “${esc(c.text.slice(0,80))}${c.text.length>80?"…":""}”`:""}. You got <b>+15 XP and ⚡ ${fmtN(n.amount||10)}</b>!</div><span>${timeAgo(x.t)} ago</span></div></button>`; }
         if(n.kind==="volts") return `<a class="np-item ${x.read?"":"unread"}" href="#shop">${avHtml(k)}<div class="np-t"><div>${who} sent you <b>⚡ ${fmtN(n.amount||0)} Volts</b>${n.note?`: “${esc(String(n.note).slice(0,100))}”`:""}</div><span>${timeAgo(x.t)} ago</span></div></a>`;
         if(n.kind==="follow") return `<button class="np-item ${x.read?"":"unread"}" data-user="${esc(k)}">${avHtml(k)}<div class="np-t"><div>${who} started following you</div><span>${timeAgo(x.t)} ago</span></div></button>`;
         const c=cm.find(c=>c.id===n.comment_id);
@@ -3985,7 +4094,7 @@ function renderPostModal(){
 
 /* ===================== TAG SEARCH ===================== */
 // Find tags people have used, on one page (the "# Find a tag" box) or everywhere (type #something in the big search bar)
-const TAB_NAMES={games:"Games",art:"Art",music:"Music",stories:"Stories",videos:"Videos"};
+const TAB_NAMES={games:"Games",art:"Art",music:"Music",stories:"Stories",videos:"Videos",tools:"Tools"};
 async function findTags(q,tab,limit){ q=cleanTag(q); if(!q) return []; return await api.rpc("search_tags",{p_q:q,p_tab:tab||null,p_limit:limit||8}); }
 let tagSeq=0;
 async function brTagFind(){
@@ -4070,7 +4179,7 @@ async function loadGuestbook(key){
     api.get("guestbook?select=*&order=created_at.desc&limit=100&profile_id=eq."+id),
     key==="me"?Promise.resolve(0):api.count("follows?select=follower&follower=eq."+id+"&following=eq."+ME_ID)]);
   await ensureUsers(rows.map(r=>r.author));
-  VIEW.gb=rows.map(r=>({id:r.id,u:keyOf(r.author),text:r.text||"",gif:cleanGif(r.gif),parent:r.parent_id||null,likes:r.like_count||0,t:Date.parse(r.created_at),hidden:r.hidden}));
+  VIEW.gb=rows.map(r=>({id:r.id,u:keyOf(r.author),text:r.text||"",gif:cleanGif(r.gif),parent:r.parent_id||null,likes:r.like_count||0,helpful:!!r.helpful,t:Date.parse(r.created_at),hidden:r.hidden}));
   VIEW.followsMe=followsMe>0;
 }
 function canSign(){
@@ -4098,7 +4207,7 @@ document.addEventListener("submit",async e=>{
   if(e.target.id!=="gb-form") return; e.preventDefault();
   const v=$("#gb-text").value.trim(), gif=GIFP["gb-text"]||null; if(!v&&!gif) return; $("#gb-send").disabled=true;
   try{ const r=await api.insert("guestbook",{profile_id:idOf(VIEW.key),text:v,...(gif?{gif}:{})}); delete GIFP["gb-text"];
-    (VIEW.gb=VIEW.gb||[]).unshift({id:r.id,u:"me",text:r.text||"",gif:cleanGif(r.gif),parent:r.parent_id||null,likes:r.like_count||0,t:Date.parse(r.created_at)}); renderTabs(); renderGrid(); toast(VIEW.key==="me"?"Posted.":"Message left in the guestbook."); }
+    (VIEW.gb=VIEW.gb||[]).unshift({id:r.id,u:"me",text:r.text||"",gif:cleanGif(r.gif),parent:r.parent_id||null,likes:r.like_count||0,helpful:!!r.helpful,t:Date.parse(r.created_at)}); renderTabs(); renderGrid(); toast(VIEW.key==="me"?"Posted.":"Message left in the guestbook."); }
   catch(err){ $("#gb-send").disabled=false; fail(err); }
 });
 document.addEventListener("click",e=>{
@@ -4209,7 +4318,7 @@ async function checkNew(){
   }catch(_){}
 }
 function updateNewPill(){
-  const n=(fs.newRows||[]).filter(r=>fs.ftab==="foryou"||fs.following.has(r.author)).length, b=$("#new-pill");
+  const n=fs.ftab==="feedback"?0:(fs.newRows||[]).filter(r=>fs.ftab==="foryou"||fs.following.has(r.author)).length, b=$("#new-pill");
   b.hidden=!n; if(n) b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>${n>99?"99+":n} new post${n===1?"":"s"}`;
 }
 async function loadNew(){
@@ -4289,7 +4398,8 @@ const TAG_PRESETS={
   art:["digital","traditional","pixel","3d","animation","fanart","character","concept","landscape","comic","other"],
   stories:["fantasy","scifi","horror","romance","mystery","comedy","adventure","sliceoflife","drama","other"],
   music:["electronic","chiptune","rock","pop","hiphop","lofi","ambient","metal","orchestral","soundtrack","other"],
-  videos:["letsplay","tutorial","devlog","musicvideo","documentary","animation","trailer","stream","vlog","review","other"]
+  videos:["letsplay","tutorial","devlog","musicvideo","documentary","animation","trailer","stream","vlog","review","other"],
+  tools:["app","webapp","arttool","musictool","gamedev","3d","mod","plugin","utility","other"]
 };
 const cleanTag=t=>String(t||"").toLowerCase().replace(/^#/,"").replace(/[^a-z0-9]/g,"").slice(0,24);
 let draftTags=[];
@@ -4358,9 +4468,18 @@ async function openItem(id){
   loadCredits([id]).then(()=>{ if(state.modalItem===id) renderItemModal(); });
   loadQuotes("ref_media",id).then(qs=>{ it.quotes=qs; if(state.modalItem===id) renderItemModal(); });
   try{ const rows=await api.get("comments?select=*&order=created_at.asc&limit=300&media_id=eq."+id); await ensureUsers(rows.map(r=>r.author));
-    it.comments=rows.map(r=>({id:r.id,u:keyOf(r.author),text:r.text||"",gif:cleanGif(r.gif),parent:r.parent_id||null,likes:r.like_count||0,t:Date.parse(r.created_at)})); it.cc=Math.max(it.cc||0,it.comments.length); renderItemModal(); }
+    it.comments=rows.map(r=>({id:r.id,u:keyOf(r.author),text:r.text||"",gif:cleanGif(r.gif),parent:r.parent_id||null,likes:r.like_count||0,helpful:!!r.helpful,t:Date.parse(r.created_at)})); it.cc=Math.max(it.cc||0,it.comments.length); renderItemModal(); }
   catch(err){ it.comments=[]; renderItemModal(); fail(err); }
 }
+function openInfoPop(btn){ const it=MEDIA[btn.dataset.info]; let pop=$("#info-pop"); if(pop&&pop.dataset.for===btn.dataset.info){ pop.remove(); return; } if(pop) pop.remove(); if(!it) return;
+  pop=document.createElement("div"); pop.id="info-pop"; pop.className="info-pop"; pop.dataset.for=it.id; pop.dataset.y=scrollY; pop.setAttribute("role","dialog");
+  pop.innerHTML=(it.ai?`<div class="ai-note"><b>${it.ai.lvl==="generated"?"AI-made":"AI-assisted"}:</b> ${esc(it.ai.note)}</div>`:"")+aboutHtml(it);
+  document.body.appendChild(pop); const r=btn.getBoundingClientRect(), w=Math.min(300,innerWidth-16);
+  pop.style.width=w+"px"; pop.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left))+"px"; pop.style.top=(r.bottom+6+scrollY)+"px"; }
+document.addEventListener("click",e=>{ const pop=$("#info-pop"); if(pop&&!e.target.closest("#info-pop,[data-info]")) pop.remove(); },true);
+addEventListener("scroll",()=>{ const pop=$("#info-pop"); if(pop&&Math.abs(scrollY-(+pop.dataset.y||scrollY))>200) pop.remove(); },{passive:true});
+function aboutHtml(it){ const a=it.about; if(!a) return ""; const k=keyOf(it.owner);
+  return `<div class="about-box"><b>About this upload</b><div><span class="meta">${esc(U(k).handle)} says:</span> ${esc(a.n)}</div>${a.l?`<a href="${esc(a.l)}" target="_blank" rel="noopener nofollow ugc">${esc(hostOf(a.l))} ↗</a>`:""}</div>`; }
 function renderItemModal(){
   const box=$("#item-body"), it=MEDIA[state.modalItem]; if(!box||!it) return;
   const ok=keyOf(it.owner), cl=it.comments;
@@ -4368,33 +4487,46 @@ function renderItemModal(){
       <h2 id="im-t">${esc(it.title)}</h2>
       <button class="card-owner" data-user="${esc(ok)}">${avHtml(ok)}<span>${esc(U(ok).name)}</span>${staffTag(ok)}</button>
       <div class="meta">${esc(it.meta)} · added ${timeAgo(Date.parse(it.created||Date.now()))} ago</div>
-      ${it.story?labelsHtml({...it,ai:null}):chip(it.plat)?`<div class="card-labels">${chip(it.plat)}</div>`:""}
+      ${it.story||it.tool?labelsHtml({...it,ai:null}):chip(it.plat)?`<div class="card-labels">${chip(it.plat)}</div>`:""}
       ${it.coll?`<span class="coll-tag">${collIcon(it)} ${esc(it.coll)}</span>`:""}${it.tags&&it.tags.length?`<div class="card-tags">${it.tags.map(t=>`<button class="btag" data-btag="${it.tab}:${t}">#${esc(t)}</button>`).join("")}</div>`:""}
       ${it.desc?`<div class="im-desc">${linkify(it.desc)}</div>`:""}
       ${it.ai?`<div class="ai-note"><b>${it.ai.lvl==="generated"?"AI-made":"AI-assisted"}:</b> ${esc(it.ai.note)}</div>`:""}
+      ${aboutHtml(it)}
       ${(CREDITS[it.id]||[]).length?`<div><b style="font-size:13px">Made with</b><div class="cr-list">${CREDITS[it.id].map(c=>{ const k=keyOf(c.id); return `<div class="who">${avHtml(k)}<button class="linkbtn" data-user="${esc(k)}" style="font-weight:700">${esc(U(k).name)}</button><span class="meta">${esc(c.role)}</span>${c.id===ME_ID?`<button class="btn sm ghost" data-uncredit="${it.id}" style="margin-left:auto">Remove me</button>`:""}</div>`; }).join("")}</div></div>`:""}
       <div class="p-actions"><button class="icon-btn ${it.liked?"liked":""}" data-mlike="${it.id}" aria-pressed="${!!it.liked}">${heartSvg}<span class="n">${it.likes||0}</span> Like</button>${repostBtn("m",it.id,it.reposts)}${saveBtn("m",it.id)}
-        ${it.story?`<a class="btn primary" style="text-decoration:none" href="${esc(it.url)}" target="_blank" rel="noopener nofollow ugc">${it.stype==="review"&&it.plat==="youtube"?"Watch":"Read"} on ${esc(platName(it))} ↗</a>`:urlOf(it)?`<a class="icon-btn" href="${esc(urlOf(it))}" target="_blank" rel="noopener nofollow ugc">↗ Open on ${PLAT[it.plat].n}</a>`:""}
+        ${it.tool?`${it.plat!=="github"?`<a class="btn primary" style="text-decoration:none" href="${esc(it.url)}" target="_blank" rel="noopener nofollow ugc">${it.plat==="itch"?"Get it on itch.io":"▶ Open tool"} ↗</a>`:""}${it.srcUrl?`<a class="${it.plat==="github"?"btn primary":"icon-btn"}" style="text-decoration:none" href="${esc(it.srcUrl)}" target="_blank" rel="noopener nofollow ugc">{ } ${it.plat==="github"?"View on GitHub":"View source"} ↗</a>`:""}`:it.story?`<a class="btn primary" style="text-decoration:none" href="${esc(it.url)}" target="_blank" rel="noopener nofollow ugc">${it.stype==="review"&&it.plat==="youtube"?"Watch":"Read"} on ${esc(platName(it))} ↗</a>`:urlOf(it)?`<a class="icon-btn" href="${esc(urlOf(it))}" target="_blank" rel="noopener nofollow ugc">↗ Open on ${PLAT[it.plat].n}</a>`:""}
         ${it.owner!==ME_ID?`<button class="icon-btn" data-report="${it.id}">${flagSvg}Report</button>`:""}</div>
     </div></div>
+    ${it.tool?`<p class="meta" style="margin:10px 0 0">Power Creep only links to tools and never hosts the files. Only download software from people you trust, and report anything harmful.</p>`:""}
+    ${fbBox(it.fb)}
     <h3 class="im-h">Comments <span class="meta">${it.cc||0}</span></h3>
-    <div class="comments im-comments">${quotesHtml(it.quotes)}${cl===null?`<div class="meta">Loading comments…</div>`:cl.length?cl.filter(c=>!hiddenKey(c.u)).map(c=>`<div class="cmt">${avHtml(c.u)}<div class="cmt-b"><button class="p-name" style="font-size:13.5px" data-user="${esc(c.u)}">${nameHtml(c.u)}</button>${lvChip(c.u)}${staffTag(c.u)} <span class="meta">${timeAgo(c.t)}</span>${c.u==="me"||it.owner===ME_ID?`<button class="cmt-report" data-mcdel="${c.id}">Delete</button>`:""}${c.u!=="me"?`<button class="cmt-report" data-mcrep="${c.id}">${state.reported.has("comment-"+c.id)?"Reported":"Report"}</button>`:""}<div>${linkify(c.text)}</div>${c.gif?gifImg(c.gif):""}</div></div>`).join(""):`<div class="meta">No comments yet. Say something nice!</div>`}
+    <div class="comments im-comments">${quotesHtml(it.quotes)}${cl===null?`<div class="meta">Loading comments…</div>`:cl.length?cl.filter(c=>!hiddenKey(c.u)).map(c=>`<div class="cmt">${avHtml(c.u)}<div class="cmt-b"><button class="p-name" style="font-size:13.5px" data-user="${esc(c.u)}">${nameHtml(c.u)}</button>${lvChip(c.u)}${staffTag(c.u)} <span class="meta">${timeAgo(c.t)}</span>${it.fb&&it.owner===ME_ID?"":helpTag(c)}${c.u==="me"||it.owner===ME_ID?`<button class="cmt-report" data-mcdel="${c.id}">Delete</button>`:""}${c.u!=="me"?`<button class="cmt-report" data-mcrep="${c.id}">${state.reported.has("comment-"+c.id)?"Reported":"Report"}</button>`:""}<div>${linkify(c.text)}</div>${c.gif?gifImg(c.gif):""}${it.fb&&it.owner===ME_ID&&c.u!=="me"?`<div class="cmt-acts">${helpBtn(true,c)}</div>`:""}</div></div>`).join(""):`<div class="meta">No comments yet. Say something nice!</div>`}
       <form class="cmt-form" id="im-form"><input id="im-cmt" placeholder="Write a comment…" autocomplete="off" aria-label="Comment" maxlength="300"><button type="button" class="icon-btn emo-sm" data-emoji-for="im-cmt" aria-label="Add emoji">${smileSvg}</button>${gifBtn("im-cmt")}<button class="btn sm primary">Reply</button></form></div>`;
   fillScThumbs();
 }
 document.addEventListener("submit",async e=>{
   if(e.target.id!=="im-form") return; e.preventDefault();
   const it=MEDIA[state.modalItem], inp=$("#im-cmt"), v=inp.value.trim(), gif=GIFP["im-cmt"]||null; if(!it||(!v&&!gif)) return; inp.disabled=true;
-  try{ const r=await api.insert("comments",{media_id:it.id,text:v,...(gif?{gif}:{})}); delete GIFP["im-cmt"]; (it.comments=it.comments||[]).push({id:r.id,u:"me",text:r.text||"",gif:cleanGif(r.gif),parent:r.parent_id||null,likes:r.like_count||0,t:Date.parse(r.created_at)}); it.cc=(it.cc||0)+1;
+  try{ const r=await api.insert("comments",{media_id:it.id,text:v,...(gif?{gif}:{})}); delete GIFP["im-cmt"]; (it.comments=it.comments||[]).push({id:r.id,u:"me",text:r.text||"",gif:cleanGif(r.gif),parent:r.parent_id||null,likes:r.like_count||0,helpful:!!r.helpful,t:Date.parse(r.created_at)}); it.cc=(it.cc||0)+1;
     rerenderMedia(it.id); $("#im-cmt")?.focus(); }
   catch(err){ inp.disabled=false; fail(err); }
 });
 
 /* ===================== BROWSE PAGES ===================== */
-const BROWSE={tab:"games",sort:"latest",days:7,tag:null,stype:null,rsub:null,items:[],revs:[],done:false,loading:false};
+// Where it's from: every source starts on. "Other" covers everything not named for that page.
+const SRC_ALL=["itch","gamejolt","steam","soundcloud","spotify","bandcamp","youtube","vimeo","twitch","artstation","deviantart","bluesky","x","reddit","tumblr","newgrounds","imgur","github","ghpages","ao3","wattpad","royalroad","webtoon","tapas","image","other"];
+const SRC_TABS={games:[["itch","itch.io"],["gamejolt","Game Jolt"],["steam","Steam"]],music:[["soundcloud","SoundCloud"],["spotify","Spotify"],["bandcamp","Bandcamp"],["youtube","YouTube"]],
+  videos:[["youtube","YouTube"],["vimeo","Vimeo"],["twitch","Twitch"]],art:[["image","Image link"],["artstation","ArtStation"],["deviantart","DeviantArt"],["bluesky","Bluesky"],["x","X"],["other","Other"]],
+  stories:[["ao3","AO3"],["wattpad","Wattpad"],["royalroad","Royal Road"],["webtoon","Webtoon"],["tapas","Tapas"],["itch","itch.io"],["other","Other"]],tools:[["github","GitHub"],["ghpages","GitHub Pages"],["itch","itch.io"]]};
+let SRC_OFF={}; try{ SRC_OFF=JSON.parse(localStorage.getItem("pc-bsrc")||"{}")||{}; }catch(_){}
+const srcOff=tab=>new Set(Array.isArray(SRC_OFF[tab])?SRC_OFF[tab]:[]);
+function srcParam(tab){ const off=srcOff(tab), list=SRC_TABS[tab]||[]; if(!off.size||!list.length) return null;
+  const named=list.map(x=>x[0]).filter(k=>k!=="other"), on=list.filter(x=>!off.has(x[0])).map(x=>x[0]);
+  return [...new Set(on.flatMap(k=>k==="other"?SRC_ALL.filter(x=>!named.includes(x)):[k]))]; }
+const BROWSE={tab:"games",os:null,sort:"latest",days:7,tag:null,stype:null,rsub:null,items:[],revs:[],done:false,loading:false};
 const revMode=()=>BROWSE.tab==="stories"&&BROWSE.stype==="reviews";
 const BROWSE_INFO={games:["Games","Games made by the community, playable on itch.io, Game Jolt and Steam."],art:["Art","Drawings, pixel art, 3D and more from people on Power Creep."],
-  music:["Music","Tracks and albums from SoundCloud, Spotify and Bandcamp."],stories:["Stories","Novels, comics and poems. Read them where they're posted: AO3, Wattpad, Royal Road, Webtoon and more. Reviews are written right here."],videos:["Videos","Let's plays, devlogs, tutorials and more from YouTube, Vimeo and Twitch."]};
+  music:["Music","Tracks and albums from SoundCloud, Spotify and Bandcamp."],stories:["Stories","Novels, comics and poems. Read them where they're posted: AO3, Wattpad, Royal Road, Webtoon and more. Reviews are written right here."],tools:["Tools","Apps, plugins, mods and utilities made by the community, on GitHub, GitHub Pages and itch.io. Power Creep only links to them."],videos:["Videos","Let's plays, devlogs, tutorials and more from YouTube, Vimeo and Twitch."]};
 async function loadBrowse(more){
   if(BROWSE.loading) return; BROWSE.loading=true;
   if(!more){ BROWSE.items=[]; BROWSE.revs=[]; BROWSE.done=false; renderBrowse(); }
@@ -4407,7 +4539,7 @@ async function loadBrowse(more){
     BROWSE.loading=false; renderBrowse(); return;
   }
   try{
-    const rows=await api.rpc("browse_media",{p_tab:BROWSE.tab,p_sort:BROWSE.sort,p_days:BROWSE.sort==="latest"?null:BROWSE.days,p_tag:BROWSE.tag,p_limit:40,p_offset:more?BROWSE.items.length:0,...((BROWSE.tab==="stories"||BROWSE.tab==="music")&&BROWSE.stype?{p_stype:BROWSE.stype}:{})});
+    const sp=srcParam(BROWSE.tab); const rows=await api.rpc("browse_media",{...(sp?{p_srcs:sp}:{}),...(BROWSE.tab==="tools"&&BROWSE.os?{p_os:BROWSE.os}:{}),p_tab:BROWSE.tab,p_sort:BROWSE.sort,p_days:BROWSE.sort==="latest"?null:BROWSE.days,p_tag:BROWSE.tag,p_limit:40,p_offset:more?BROWSE.items.length:0,...((BROWSE.tab==="stories"||BROWSE.tab==="music")&&BROWSE.stype?{p_stype:BROWSE.stype}:{})});
     await ensureUsers(rows.map(r=>r.owner));
     const got=rows.map(itemFromRow).filter(Boolean); await loadCredits(got.map(i=>i.id));
     BROWSE.items=more?BROWSE.items.concat(got):got; BROWSE.done=rows.length<40;
@@ -4429,6 +4561,9 @@ function renderBrowse(){
   if(!bt.hidden) bt.innerHTML=[["","All types"],...Object.entries(TY),...(BROWSE.tab==="stories"?[["reviews","⭐ Reviews"]]:[])].map(([k,n])=>`<button class="btn sm ${(BROWSE.stype||"")===k?"primary":""}" data-bstype="${k}" aria-pressed="${(BROWSE.stype||"")===k}">${n}</button>`).join("")
     +(revMode()?`<div class="br-rsub"><span class="lbl">Reviews of</span>${[["","Everything"],...Object.entries(RSUBJ)].map(([k,n])=>`<button class="btag big" data-brsub="${k}" aria-pressed="${(BROWSE.rsub||"")===k}">${n}</button>`).join("")}</div>`:"");
   $(".br-tagbar").hidden=revMode();
+  { const off=srcOff(BROWSE.tab), L=SRC_TABS[BROWSE.tab]||[], el=$("#br-src"); el.hidden=revMode()||!L.length;
+    el.innerHTML=`<span class="lbl">From</span>`+L.map(([k,n])=>`<button class="src-t ${off.has(k)?"":"on"}" data-bsrc="${k}" aria-pressed="${!off.has(k)}">${off.has(k)?"":"✓ "}${esc(n)}</button>`).join("")
+      +(BROWSE.tab==="tools"?`<span class="lbl" style="margin-left:10px">Works on</span>`+[["","Any"],...TOOL_OS].map(([k,n])=>`<button class="src-t ${(BROWSE.os||"")===k?"on":""}" data-bos="${k}" aria-pressed="${(BROWSE.os||"")===k}">${esc(n)}</button>`).join(""):""); }
   $("#br-grid").classList.toggle("stories",BROWSE.tab==="stories"&&!revMode()); $("#br-grid").classList.toggle("as-list",revMode());
   renderBrowseGrid();
 }
@@ -4440,7 +4575,7 @@ function renderBrowseGrid(){
   const vis=BROWSE.items.filter(it=>visible(it)&&!hiddenId(it.owner)), hidden=BROWSE.items.length-vis.length;
   let html=vis.map(it=>cardHtml(it,true)).join("");
   if(!BROWSE.items.length) html=`<div class="empty">${BROWSE.loading?"Loading…":BROWSE.tag?`Nothing tagged #${esc(BROWSE.tag)} yet.`:BROWSE.sort==="latest"?"Nothing here yet. Add yours from your profile with + Add media!":"Nothing got likes or comments in this time range yet."}</div>`;
-  else if(hidden) html+=`<div class="hidden-note">${hidden} hidden by your AI filter.</div>`;
+  else if(hidden) html+=`<div class="hidden-note">${hidden} hidden by your AI filter (change it in Settings).</div>`;
   $("#br-grid").innerHTML=html;
   $("#br-more").hidden=BROWSE.done||!BROWSE.items.length; $("#br-more").disabled=BROWSE.loading;
   fillScThumbs();
@@ -4448,6 +4583,10 @@ function renderBrowseGrid(){
 document.addEventListener("click",e=>{
   const t=e.target.closest("button,a"); if(!t) return;
   if(t.dataset.bsort){ BROWSE.sort=t.dataset.bsort; loadBrowse(); }
+  else if(t.dataset.bsrc){ const tab=BROWSE.tab, off=srcOff(tab), k=t.dataset.bsrc, L=SRC_TABS[tab]||[];
+    if(off.has(k)) off.delete(k); else { if(L.filter(x=>!off.has(x[0])).length<=1) return toast("Keep at least one on."); off.add(k); }
+    SRC_OFF[tab]=[...off]; try{ localStorage.setItem("pc-bsrc",JSON.stringify(SRC_OFF)); }catch(_){} loadBrowse(); }
+  else if(t.dataset.bos!==undefined){ BROWSE.os=t.dataset.bos||null; loadBrowse(); }
   else if(t.dataset.bdays!==undefined){ BROWSE.days=t.dataset.bdays==="null"?null:+t.dataset.bdays; loadBrowse(); }
   else if(t.dataset.bstype!==undefined){ BROWSE.stype=t.dataset.bstype||null; BROWSE.rsub=null; loadBrowse(); }
   else if(t.dataset.brsub!==undefined){ BROWSE.rsub=t.dataset.brsub||null; loadBrowse(); }
@@ -4646,7 +4785,7 @@ async function route(){
     if(state.pendingTab){ state.tab=state.pendingTab; state.pendingTab=null; }
     renderProfile(); setNav("profile",key==="me"); return;
   }
-  if(["games","art","music","videos","stories"].includes(v)){ showSection("browse"); setNav(v);
+  if(["games","art","music","videos","stories","tools"].includes(v)){ showSection("browse"); setNav(v);
     if(BROWSE.tab!==v||!BROWSE.loaded||BROWSE.forceTag){ if(BROWSE.tab!==v&&!BROWSE.forceTag) BROWSE.tag=null; if(BROWSE.tab!==v) BROWSE.stype=null; BROWSE.forceTag=false; BROWSE.tab=v; BROWSE.loaded=true; loadBrowse(); } else renderBrowse(); return; }
   if(v==="help"){ showSection("help"); setNav("help"); $("#help-sites").textContent=IMG_SITE_NAMES; document.title="Help · Power Creep"; window.scrollTo(0,0); return; }
   if(v==="search"){ showSection("search"); setNav("search"); if(!SEARCH.q){ location.hash="feed"; return; } $("#search-in").value=SEARCH.q; openSearchPage(); return; }
@@ -4672,7 +4811,7 @@ function showSection(sec){
   document.body.classList.toggle("legalmode",sec==="legal");
   const fw=$("#fab-wrap"); if(fw){ fw.hidden=!started||["join","legal","setup"].includes(sec); $("#fab-menu").hidden=true; $("#fab").setAttribute("aria-expanded","false"); }
 }
-function setNav(k,own=true){ ["feed","communities","profile","staff","games","art","music","videos","stories"].forEach(n=>{ const el=$("#nav-"+n); if(n===k&&(n!=="profile"||own)) el.setAttribute("aria-current","page"); else el.removeAttribute("aria-current"); }); }
+function setNav(k,own=true){ ["feed","communities","profile","staff","games","art","music","videos","stories","tools"].forEach(n=>{ const el=$("#nav-"+n); if(n===k&&(n!=="profile"||own)) el.setAttribute("aria-current","page"); else el.removeAttribute("aria-current"); }); }
 
 /* ===================== GLOBAL CLICKS ===================== */
 document.addEventListener("click",e=>{
@@ -5447,7 +5586,9 @@ async function toggleCmtLike(pid,cid,btn){
 }
 let PP=null;
 function cmtHtml(p,c,isReply){
-  return `<div class="cmt${isReply?" reply":""}" id="c-${c.id}">${avHtml(c.u)}<div class="cmt-b"><button class="p-name" style="font-size:13.5px" data-user="${esc(c.u)}">${nameHtml(c.u)}</button>${lvChip(c.u)}${staffTag(c.u)} <span class="meta">${timeAgo(c.t)}</span>${c.u!=="me"?`<button class="cmt-report" data-creport="${p.id}:${c.id}">${state.reported.has("comment-"+c.id)?"Reported":"Report"}</button>`:`<button class="cmt-report" data-cdel="${p.id}:${c.id}">Delete</button>`}<div>${linkify(c.text)}</div>${c.gif?gifImg(c.gif):""}<div class="cmt-acts"><button class="cmt-like ${myCmtLikes.has(c.id)?"liked":""}" data-clike="${p.id}:${c.id}" aria-pressed="${myCmtLikes.has(c.id)}" aria-label="Like this comment">${heartSvg}${c.likes?`<span>${c.likes}</span>`:""}</button><button class="cmt-reply" data-creply="${p.id}:${c.id}">Reply</button></div></div></div>`; }
+  return `<div class="cmt${isReply?" reply":""}" id="c-${c.id}">${avHtml(c.u)}<div class="cmt-b"><button class="p-name" style="font-size:13.5px" data-user="${esc(c.u)}">${nameHtml(c.u)}</button>${lvChip(c.u)}${staffTag(c.u)} <span class="meta">${timeAgo(c.t)}</span>${p.u==="me"&&postFb(p)?"":helpTag(c)}${c.u!=="me"?`<button class="cmt-report" data-creport="${p.id}:${c.id}">${state.reported.has("comment-"+c.id)?"Reported":"Report"}</button>`:`<button class="cmt-report" data-cdel="${p.id}:${c.id}">Delete</button>`}<div>${linkify(c.text)}</div>${c.gif?gifImg(c.gif):""}<div class="cmt-acts"><button class="cmt-like ${myCmtLikes.has(c.id)?"liked":""}" data-clike="${p.id}:${c.id}" aria-pressed="${myCmtLikes.has(c.id)}" aria-label="Like this comment">${heartSvg}${c.likes?`<span>${c.likes}</span>`:""}</button><button class="cmt-reply" data-creply="${p.id}:${c.id}">Reply</button>${helpBtn(p.u==="me"&&!!postFb(p),c)}</div></div></div>`; }
+const helpTag=c=>c.helpful?`<span class="help-tag">✓ Helpful</span>`:"";
+const helpBtn=(can,c)=>can&&c.u!=="me"?`<button class="cmt-reply help-btn ${c.helpful?"on":""}" data-helpful="${c.id}" aria-pressed="${!!c.helpful}" title="${c.helpful?"Unmark":"Mark as helpful: they get +15 XP and ⚡10"}">${c.helpful?"✓ Helpful":"Helpful?"}</button>`:"";
 // "X reposted with a comment" shown above the comments of the original
 function quotesHtml(qs){ qs=(qs||[]).filter(q=>!hiddenKey(q.u)); if(!qs.length) return "";
   return `<div class="q-cmts">${qs.map(q=>`<a class="q-cmt" href="#p/${q.id}">${avHtml(q.u)}<span class="q-b"><b>${nameHtml(q.u)}</b> <span class="meta">reposted with a comment · ${timeAgo(q.t)}</span><br><span>${esc(q.text.slice(0,300))}</span></span></a>`).join("")}</div>`; }
@@ -5457,7 +5598,7 @@ function threadHtml(p){
   return cl.filter(c=>!c.parent||!ids.has(c.parent)).map(c=>cmtHtml(p,c)+cl.filter(x=>x.parent===c.id).map(x=>cmtHtml(p,x,true)).join("")).join(""); }
 async function fetchComments(p){
   try{ const [rows,qs]=await Promise.all([api.get("comments?select=*&order=created_at.asc&limit=300&post_id=eq."+p.id),loadQuotes("ref_post",p.id)]); await ensureUsers(rows.map(r=>r.author)); p.quotes=qs;
-    p.comments=rows.map(r=>({id:r.id,u:keyOf(r.author),text:r.text||"",gif:cleanGif(r.gif),parent:r.parent_id||null,likes:r.like_count||0,t:Date.parse(r.created_at)})); p.cc=Math.max(p.cc,p.comments.length); }
+    p.comments=rows.map(r=>({id:r.id,u:keyOf(r.author),text:r.text||"",gif:cleanGif(r.gif),parent:r.parent_id||null,likes:r.like_count||0,helpful:!!r.helpful,t:Date.parse(r.created_at)})); p.cc=Math.max(p.cc,p.comments.length); }
   catch(err){ p.comments=p.comments||[]; fail(err); }
 }
 async function openPostPage(id){
@@ -5545,7 +5686,7 @@ document.addEventListener("click",e=>{ const t=e.target.closest("[data-vote],[da
 },true);
 
 /* ---------- Saved tab (only you see it) ---------- */
-const SV_FILTERS=[["all","All"],["p","Posts"],["games","Games"],["music","Music"],["art","Art"],["videos","Videos"],["stories","Stories"]];
+const SV_FILTERS=[["all","All"],["p","Posts"],["games","Games"],["music","Music"],["art","Art"],["videos","Videos"],["stories","Stories"],["tools","Tools"]];
 async function loadSavedThings(){ if(state.svLoading) return; const needP=SAVED.filter(x=>x.k==="p"&&!posts.some(p=>p.id===x.id)).map(x=>x.id), needM=SAVED.filter(x=>x.k==="m"&&!MEDIA[x.id]).map(x=>x.id);
   if(!needP.length&&!needM.length) return; state.svLoading=true;
   try{ await Promise.all([needP.length?loadPosts("id="+inList(needP.slice(0,300))):null, ensureMedia(needM.slice(0,300))]); }catch(_){}
@@ -5565,6 +5706,14 @@ function savedHtml(){
     <div class="sv-filters">${SV_FILTERS.map(([k,n])=>`<button class="btag big" data-svf="${k}" aria-pressed="${f===k}">${n}</button>`).join("")}</div>
     <div class="sv-list">${rows.length?rows.map(row).join(""):`<div class="empty">${state.svLoading?"Loading…":SAVED.length&&f!=="all"?"Nothing saved in this group.":"Nothing saved yet."}</div>`}</div>`;
 }
+
+/* ---------- Feedback: mark comments helpful ---------- */
+function allCommentsById(id){ const out=[]; posts.forEach(p=>(p.comments||[]).forEach(c=>{ if(c.id===id) out.push(c); })); Object.values(MEDIA).forEach(it=>(it.comments||[]).forEach(c=>{ if(c.id===id) out.push(c); })); return out; }
+document.addEventListener("click",async e=>{ const t=e.target.closest("[data-helpful]"); if(!t) return; e.preventDefault();
+  const id=t.dataset.helpful, cs=allCommentsById(id); if(!cs.length) return; const on=!cs[0].helpful; t.disabled=true;
+  try{ await api.rpc("mark_helpful",{p_comment:id,p_on:on}); cs.forEach(c=>c.helpful=on);
+    refreshPosts(); if(state.modalItem) renderItemModal(); toast(on?"Marked as helpful. They got +15 XP and ⚡10 (up to 5 times a day).":"Unmarked."); }
+  catch(err){ t.disabled=false; fail(err); } });
 
 /* ---------- Credits in the add/edit form ---------- */
 let draftCredits=[];
@@ -6118,7 +6267,7 @@ document.addEventListener("selectionchange",()=>{ if(MEN.el===RICH&&$("#men-pop"
 window.addEventListener("resize",closeMention);
 
 /* ---------- Phones: swipe sideways to switch between Feed, Games, Art, Music and Videos ---------- */
-const SWIPE_TABS=["hub","feed","communities","games","art","music","videos","stories"];   // same order as the menu
+const SWIPE_TABS=["hub","feed","communities","games","art","music","videos","tools","stories"];   // same order as the menu
 let swipe=null;
 function swipeBlocked(el){
   for(let n=el;n&&n!==document.body;n=n.parentElement){
